@@ -2036,17 +2036,11 @@ main:focus {
     color: #fff;
 }
 
-/* Animation passée ou annulée : réduite à son titre, atténuée */
+/* Animation passée ou annulée : tout reste lisible, en plus discret */
 .regate-passee .animation-carte,
 .regate-annulee .animation-carte {
     background-color: #f7f9fb;
     box-shadow: none;
-}
-
-.regate-passee .animation-detail,
-.regate-passee .animation-affiche,
-.regate-passee .animation-actions {
-    display: none;
 }
 
 .regate-passee .animation-date,
@@ -2057,12 +2051,16 @@ main:focus {
 
 .regate-passee .animation-nom,
 .regate-annulee .animation-nom {
-    margin-bottom: 0;
-    font-size: 1.1rem;
     color: #4a5560;
 }
 
-.regate-passee .animation-lieu {
+.regate-passee .animation-affiche {
+    opacity: 0.85;
+}
+
+/* Une fois passée, plus d'inscription ni d'ajout à l'agenda à proposer */
+.regate-passee .animation-inscription,
+.regate-passee .animation-a-venir {
     display: none;
 }
 
