@@ -27,6 +27,13 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
         {% for animation in animations %}
             {% assign date = animation.date | date: "%Y-%m-%d" %}
             {% assign index_mois = animation.date | date: "%-m" | minus: 1 %}
+            {% comment %} Lien à partager : la page de partage de l'animation si elle existe (aperçu sur les réseaux), sinon son ancre. {% endcomment %}
+            {% assign page_partage = site.pages | where: "animation", animation.id | first %}
+            {% if page_partage %}
+                {% capture lien_partage %}{{ site.url }}/animations-hiver/{{ animation.id }}.html{% endcapture %}
+            {% else %}
+                {% capture lien_partage %}{{ site.url }}/animations-hiver.html#{{ animation.id }}{% endcapture %}
+            {% endif %}
             <li
                 class="regate animation{% if animation.annulee %} regate-annulee{% endif %}"
                 id="{{ animation.id }}"
@@ -46,7 +53,7 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                                 <button
                                     type="button"
                                     class="animation-partage"
-                                    data-lien="{{ site.url }}/animations-hiver.html#{{ animation.id }}"
+                                    data-lien="{{ lien_partage }}"
                                     title="Copier le lien à partager"
                                 >
                                     <i class="fa-solid fa-link" aria-hidden="true"></i>

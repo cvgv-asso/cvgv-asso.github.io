@@ -7,6 +7,9 @@
 # Pour chaque animation :
 #   id          : identifiant court, sans accent ni espace ; sert d'ancre
 #                 (ex. /animations-hiver.html#galette)
+#                 Pour un aperçu sur les réseaux sociaux, créer aussi
+#                 animations-hiver/<id>.html sur le modèle des fichiers existants
+#                 (sinon le bouton « Copier le lien » partage l'ancre).
 #   nom         : titre affiché
 #   date        : jour (AAAA-MM-JJ), sert au tri et au statut « Prochaine »
 #   heure       : heure affichée (ex. "17h")
