@@ -8,7 +8,8 @@
 #   id          : identifiant court, sans accent ni espace ; sert d'ancre
 #                 (ex. /animations-hiver.html#galette)
 #                 Pour un aperçu sur les réseaux sociaux, créer aussi
-#                 animations-hiver/<id>.html sur le modèle des fichiers existants
+#                 animations-hiver/<date>-<id>.html sur le modèle des fichiers
+#                 existants (ex. animations-hiver/2027-01-09-galette.html)
 #                 (sinon le bouton « Copier le lien » partage l'ancre).
 #   nom         : titre affiché
 #   date        : jour (AAAA-MM-JJ), sert au tri et au statut « Prochaine »

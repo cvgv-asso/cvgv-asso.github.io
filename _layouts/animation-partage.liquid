@@ -2,7 +2,7 @@
 layout: null
 ---
 {% comment %}
-    Adresse de partage d'une animation d'hiver (animations-hiver/<id>.html).
+    Adresse de partage d'une animation d'hiver (animations-hiver/<date>-<id>.html).
     Les réseaux sociaux ignorent la partie « #… » d'un lien : cette page leur donne
     un aperçu propre à l'animation (titre, date, lieu, affiche), puis renvoie les
     visiteurs vers l'animation sur la page /animations-hiver.html.
@@ -40,7 +40,7 @@ layout: null
         <meta property="og:site_name" content="{{ site.data.club.nom }}" />
         <meta property="og:title" content="{{ titre | escape }}" />
         <meta property="og:description" content="{{ description | escape }}" />
-        <meta property="og:url" content="{{ site.url }}/animations-hiver/{{ page.animation }}.html" />
+        <meta property="og:url" content="{{ site.url }}{{ page.url }}{% unless page.url contains '.html' %}.html{% endunless %}" />
         <meta property="og:image" content="{{ image | uri_escape | prepend: site.url }}" />
         <meta name="twitter:card" content="summary_large_image" />
     </head>
