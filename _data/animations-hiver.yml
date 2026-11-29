@@ -29,8 +29,11 @@ animations:
     lieu: Les Alizés
     inscription: https://forms.gle/txkZUknpTDid2xng8
     description: >-
-      Présentation et échanges avec nos coureurs et coureuses au large :
-      Alex Jongh, Nicolas Le Coz, Amaury Guérin et Oriane Guérin.
+      Ils et elles portent les couleurs du club sur les courses au large.
+      Alex Jongh, Nicolas Le Coz, Amaury Guérin et Oriane Guérin viennent
+      nous raconter leurs courses, leurs projets et la vie à bord. Une soirée
+      pour les écouter, leur poser toutes vos questions et partager un moment
+      convivial avec celles et ceux qui font rayonner le CVGV au large.
 
   - id: galette
     nom: Galette des rois
@@ -39,21 +42,36 @@ animations:
     lieu: La Petite Gare
     sans_inscription: true
     description: >-
-      La traditionnelle Galette des Rois, l'occasion de vous présenter le calendrier 2027, de faire votre connaissance si vous voulez rejoindre le club, et d'imaginer ensemble de beaux projets pour l'année à venir !
+      Ouvrons l'année ensemble autour de la traditionnelle galette des rois !
+      Au programme : la découverte du calendrier 2027, des retrouvailles entre
+      membres et un accueil chaleureux pour celles et ceux qui pensent
+      rejoindre le club. Venez partager vos envies de navigation : les plus
+      beaux projets de l'année commencent souvent autour d'une part de
+      galette… et peut-être d'une couronne !
 
   - id: premiers-secours
     nom: Formation premiers secours
     date: 2027-01-23
     heure: "15h"
     lieu: Salle du club
+    description: >-
+      Un après-midi pour apprendre les gestes qui sauvent et savoir réagir
+      face à un accident. Des réflexes précieux à bord comme au quotidien, à
+      acquérir dans une ambiance détendue entre membres du club. Programme
+      détaillé à venir.
 
   - id: quizz
-    nom: Le Quizz des Règles de Courses à la Voile !
+    nom: Le Quizz des Règles de Course à la Voile !
     date: 2027-02-06
     heure: "15h"
     lieu: Salle du club
     description: >-
-      Bon départ ! Bon départ ! Formez vos équipages et soyez les premiers à franchir la ligne d'arrivée sans pénalité !
+      Bon départ ! Formez vos équipages et affrontez-vous sur les Règles de
+      Course à la Voile. Priorités, passages de marques, pénalités : de la
+      ligne de départ à la ligne d'arrivée, chaque bonne réponse vous
+      rapproche de la victoire. Que vous régatiez depuis des années ou que
+      vous découvriez les règles, venez tester vos connaissances et réviser
+      en vous amusant !
 
   - id: atelier-couture-matelotage
     nom: Atelier couture et matelotage
@@ -61,7 +79,12 @@ animations:
     heure: "15h"
     lieu: La Petite Gare
     description: >-
-      Fabrication de sacs maison avec Valérie et Matelotage avec une équipe de passionnés (plus d'informations à venir)
+      Un après-midi pour mettre la main à l'ouvrage ! Avec Valérie,
+      initiez-vous à la fabrication de sacs. Avec notre équipe de passionnés,
+      révisez vos nœuds et percez les secrets du matelotage. Que vous
+      débutiez ou que vous maîtrisiez déjà le bout, repartez avec un
+      savoir-faire de marin… et, qui sait, un sac fait maison !
+      Plus d'informations à venir.
 
   - id: assemblee-generale
     nom: Assemblée générale
@@ -70,4 +93,8 @@ animations:
     lieu: La Petite Gare
     sans_inscription: true
     description: >-
-      C'est l'heure du bilan, de vous présenter les comptes rendus d'activité des différentes sections et les projets à venir pour le club, avec en conclusion un verre de l'amitié.
+      Le rendez-vous incontournable de la vie du club ! Bilan de la saison,
+      comptes rendus d'activité de chaque section et projets pour l'année à
+      venir : c'est le moment de faire entendre votre voix et de participer
+      aux décisions du CVGV. La soirée se conclura autour du verre de
+      l'amitié.
