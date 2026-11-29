@@ -49,25 +49,23 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
     <section class="mb-5" aria-labelledby="une-titre">
         <h2 class="accueil-section-titre" id="une-titre">À la une</h2>
         <div class="row g-3">
-            {% if hiver.en_avant %}
-                {% comment %} Masquée tant qu'aucune animation n'est à venir : le navigateur l'affiche s'il en trouve une. {% endcomment %}
-                <div class="col-md-6 col-lg d-none" id="colonne-prochaine-animation">
-                    <article class="carte-une carte-une-hiver h-100" id="prochaine-animation">
-                        <p class="carte-une-surtitre"><i class="fa-regular fa-snowflake"></i> Animations d'hiver</p>
-                        {% comment %} Le navigateur remplace ce titre par celui de la prochaine animation. {% endcomment %}
-                        <h3 class="carte-une-titre">
-                            <a class="prochaine-animation-lien" href="/animations-hiver.html">Le programme de l'hiver</a>
-                        </h3>
-                        <ul class="carte-une-infos list-unstyled">
-                            <li class="prochaine-animation-date d-none"><i class="fa-regular fa-calendar"></i> <span></span></li>
-                            <li class="prochaine-animation-lieu d-none"><i class="fa-solid fa-location-dot"></i> <span></span></li>
-                        </ul>
-                        <a class="carte-une-plus" href="/animations-hiver.html">
-                            Tout le programme <i class="fa-solid fa-chevron-right"></i>
-                        </a>
-                    </article>
-                </div>
-            {% endif %}
+            {% comment %} Masquée tant qu'aucune animation n'est à venir : le navigateur l'affiche s'il en trouve une. {% endcomment %}
+            <div class="col-md-6 col-lg d-none" id="colonne-prochaine-animation">
+                <article class="carte-une carte-une-hiver h-100" id="prochaine-animation">
+                    <p class="carte-une-surtitre"><i class="fa-regular fa-snowflake"></i> Animations d'hiver</p>
+                    {% comment %} Le navigateur remplace ce titre par celui de la prochaine animation. {% endcomment %}
+                    <h3 class="carte-une-titre">
+                        <a class="prochaine-animation-lien" href="/animations-hiver.html">Le programme de l'hiver</a>
+                    </h3>
+                    <ul class="carte-une-infos list-unstyled">
+                        <li class="prochaine-animation-date d-none"><i class="fa-regular fa-calendar"></i> <span></span></li>
+                        <li class="prochaine-animation-lieu d-none"><i class="fa-solid fa-location-dot"></i> <span></span></li>
+                    </ul>
+                    <a class="carte-une-plus" href="/animations-hiver.html">
+                        Tout le programme <i class="fa-solid fa-chevron-right"></i>
+                    </a>
+                </article>
+            </div>
             {% comment %} Masquée tant qu'aucune régate n'est à venir : le navigateur l'affiche s'il en trouve une. {% endcomment %}
             <div class="col-md-6 col-lg d-none" id="colonne-prochaine-regate">
                 <article class="carte-une h-100" id="prochaine-regate">
@@ -286,40 +284,38 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
     </div>
 </section>
 
-{% if hiver.en_avant %}
-    {% comment %} Animations d'hiver, pour la carte « Animations d'hiver ». {% endcomment %}
-    {% assign jours = "dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi" | split: "," %}
-    {% assign mois_longs = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
-    <script type="application/json" id="animations-donnees">
-    [{% for animation in animations_hiver %}{% unless forloop.first %},{% endunless %}{% assign index_jour = animation.date | date: "%w" | plus: 0 %}{% assign index_mois = animation.date | date: "%-m" | minus: 1 %}{"nom": {{ animation.nom | jsonify }}, "date": "{{ animation.date | date: '%Y-%m-%d' }}", "quand": "{{ jours[index_jour] | capitalize }} {{ animation.date | date: '%-d' }} {{ mois_longs[index_mois] }} à {{ animation.heure }}", "lieu": {{ animation.lieu | jsonify }}, "id": {{ animation.id | jsonify }}, "annulee": {% if animation.annulee %}true{% else %}false{% endif %}}{% endfor %}]
-    </script>
-    <script>
-        (function () {
-            function pad(n) {
-                return String(n).padStart(2, "0");
-            }
-            var now = new Date();
-            var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
-            var animations = JSON.parse(document.getElementById("animations-donnees").textContent);
-            var animation = animations.find(function (a) {
-                return !a.annulee && a.date >= today;
-            });
-            if (!animation) {
-                return;
-            }
+{% comment %} Animations d'hiver, pour la carte « Animations d'hiver ». {% endcomment %}
+{% assign jours = "dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi" | split: "," %}
+{% assign mois_longs = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
+<script type="application/json" id="animations-donnees">
+[{% for animation in animations_hiver %}{% unless forloop.first %},{% endunless %}{% assign index_jour = animation.date | date: "%w" | plus: 0 %}{% assign index_mois = animation.date | date: "%-m" | minus: 1 %}{"nom": {{ animation.nom | jsonify }}, "date": "{{ animation.date | date: '%Y-%m-%d' }}", "quand": "{{ jours[index_jour] | capitalize }} {{ animation.date | date: '%-d' }} {{ mois_longs[index_mois] }} à {{ animation.heure }}", "lieu": {{ animation.lieu | jsonify }}, "id": {{ animation.id | jsonify }}, "annulee": {% if animation.annulee %}true{% else %}false{% endif %}}{% endfor %}]
+</script>
+<script>
+    (function () {
+        function pad(n) {
+            return String(n).padStart(2, "0");
+        }
+        var now = new Date();
+        var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+        var animations = JSON.parse(document.getElementById("animations-donnees").textContent);
+        var animation = animations.find(function (a) {
+            return !a.annulee && a.date >= today;
+        });
+        if (!animation) {
+            return;
+        }
 
-            document.getElementById("colonne-prochaine-animation").classList.remove("d-none");
-            var carte = document.getElementById("prochaine-animation");
-            var lien = carte.querySelector(".prochaine-animation-lien");
-            lien.textContent = animation.nom;
-            lien.href = "/animations-hiver.html#" + animation.id;
-            carte.querySelector(".prochaine-animation-date span").textContent = animation.quand;
-            carte.querySelector(".prochaine-animation-date").classList.remove("d-none");
-            carte.querySelector(".prochaine-animation-lieu span").textContent = animation.lieu;
-            carte.querySelector(".prochaine-animation-lieu").classList.remove("d-none");
-        })();
-    </script>
-{% endif %}
+        document.getElementById("colonne-prochaine-animation").classList.remove("d-none");
+        var carte = document.getElementById("prochaine-animation");
+        var lien = carte.querySelector(".prochaine-animation-lien");
+        lien.textContent = animation.nom;
+        lien.href = "/animations-hiver.html#" + animation.id;
+        carte.querySelector(".prochaine-animation-date span").textContent = animation.quand;
+        carte.querySelector(".prochaine-animation-date").classList.remove("d-none");
+        carte.querySelector(".prochaine-animation-lieu span").textContent = animation.lieu;
+        carte.querySelector(".prochaine-animation-lieu").classList.remove("d-none");
+    })();
+</script>
 
 {% comment %} Régates à venir, pour la carte « Prochaine régate ». {% endcomment %}
 <script type="application/json" id="regates-donnees">

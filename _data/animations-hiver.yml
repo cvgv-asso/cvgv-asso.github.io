@@ -1,8 +1,8 @@
 # Animations d'hiver, affichées sur /animations-hiver.html
 # (et la prochaine animation sur la page d'accueil).
 #
-# en_avant : true pour afficher le lien dans le menu et la carte sur l'accueil.
-#            Repasser à false une fois la saison terminée.
+# Le lien du menu et la carte de l'accueil disparaissent d'eux-mêmes
+# une fois la dernière animation passée.
 #
 # Pour chaque animation :
 #   id          : identifiant court, sans accent ni espace ; sert d'ancre
@@ -20,7 +20,6 @@
 #   annulee     : true si l'animation est annulée (facultatif)
 
 saison: Hiver 2026-2027
-en_avant: true
 
 animations:
     - id: coureurs-au-large

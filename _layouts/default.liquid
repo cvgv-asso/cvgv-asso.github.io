@@ -212,8 +212,10 @@
                                 </li>
                             {% endif %}
                         {% endfor %}
-                        {% if site.data["animations-hiver"].en_avant %}
-                            <li class="nav-item">
+                        {% comment %} Animations d'hiver : le lien disparaît dès que la dernière est passée. {% endcomment %}
+                        {% assign derniere_animation = site.data["animations-hiver"].animations | sort: "date" | last %}
+                        {% if derniere_animation %}
+                            <li class="nav-item" id="menu-hiver" data-fin="{{ derniere_animation.date | date: '%Y-%m-%d' }}">
                                 <a
                                     class="nav-link nav-hiver{% if url_page == "/animations-hiver" %} active{% endif %}"
                                     {% if url_page == "/animations-hiver" %} aria-current="page"{% endif %}
@@ -222,6 +224,21 @@
                                         <i class="fa-regular fa-snowflake"></i>&nbsp;Animations d'hiver
                                 </a>
                             </li>
+                            <script>
+                                (function () {
+                                    var lien = document.getElementById("menu-hiver");
+                                    var now = new Date();
+                                    var today =
+                                        now.getFullYear() +
+                                        "-" +
+                                        String(now.getMonth() + 1).padStart(2, "0") +
+                                        "-" +
+                                        String(now.getDate()).padStart(2, "0");
+                                    if (lien.dataset.fin < today) {
+                                        lien.remove();
+                                    }
+                                })();
+                            </script>
                         {% endif %}
                         {% if site.data.club.calendrier_pdf %}
                             <li class="nav-item">
