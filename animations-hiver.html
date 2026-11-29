@@ -1,0 +1,183 @@
+---
+layout: default
+title: Animations d'hiver
+description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-Vie : rencontres, galette, formation premiers secours, quizz, ateliers et assemblée générale."
+---
+
+{% comment %} Programme lu depuis _data/animations-hiver.yml. {% endcomment %}
+{% assign hiver = site.data["animations-hiver"] %}
+{% assign animations = hiver.animations | sort: "date" %}
+{% assign jours = "dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi" | split: "," %}
+{% assign mois_longs = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
+{% assign mois = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," %}
+
+<div class="container">
+    <section class="page-banner rounded-3 p-3 p-md-4 mb-4">
+        <p class="page-banner-kicker mb-1">
+            <i class="fa-regular fa-snowflake"></i> {{ hiver.saison }}
+        </p>
+        <h1 class="h2 mb-2">Les animations d'hiver</h1>
+        <p class="voile-accroche mb-0">
+            L'hiver est moins propice aux navigations&nbsp;: on se retrouve
+            à terre pour garder le contact et l'activité jusqu'à la reprise
+            de la saison. Ouvert à tous les membres du club&nbsp;!
+        </p>
+    </section>
+
+    <ol class="regates animations list-unstyled mb-5">
+        {% for animation in animations %}
+            {% assign date = animation.date | date: "%Y-%m-%d" %}
+            {% assign index_jour = animation.date | date: "%w" | plus: 0 %}
+            {% assign index_mois = animation.date | date: "%-m" | minus: 1 %}
+            {% capture date_longue %}{{ jours[index_jour] | capitalize }} {{ animation.date | date: "%-d" }} {{ mois_longs[index_mois] }}{% endcapture %}
+            <li
+                class="regate animation{% if animation.annulee %} regate-annulee{% endif %}"
+                id="{{ animation.id }}"
+                data-debut="{{ date }}"
+                data-fin="{{ date }}"
+                {% if animation.annulee %}data-annulee="true"{% endif %}
+            >
+                <div class="regate-date" aria-hidden="true">
+                    <span class="regate-jour">{{ animation.date | date: "%-d" }}</span>
+                    <span class="regate-mois">{{ mois[index_mois] }}</span>
+                </div>
+                <div class="regate-contenu">
+                    <div class="animation-corps">
+                        <div class="animation-texte">
+                            <h2 class="regate-nom">{{ animation.nom }}</h2>
+                            <p class="regate-infos">
+                                <span class="text-muted"><i class="fa-regular fa-calendar"></i> {{ date_longue }} à {{ animation.heure }}</span>
+                                <span class="text-muted"><i class="fa-solid fa-location-dot"></i> {{ animation.lieu }}</span>
+                                {% if animation.annulee %}
+                                    <span class="badge-annulee"><i class="fa-solid fa-ban"></i> Annulée</span>
+                                {% else %}
+                                    <span class="regate-statut"></span>
+                                {% endif %}
+                            </p>
+                            {% if animation.description %}
+                                <p class="animation-description">{{ animation.description }}</p>
+                            {% endif %}
+                            {% unless animation.annulee %}
+                                {% if animation.inscription or animation.affiche %}
+                                    <div class="regate-liens">
+                                        {% if animation.inscription %}
+                                            <a class="btn btn-sm btn-boutique animation-inscription" href="{{ animation.inscription }}">
+                                                <i class="fa-solid fa-pen-to-square"></i> S'inscrire<span class="visually-hidden"> : {{ animation.nom }}</span>
+                                            </a>
+                                        {% endif %}
+                                        {% if animation.affiche %}
+                                            <a
+                                                class="btn btn-sm btn-doc"
+                                                href="{{ animation.affiche }}"
+                                                data-bs-toggle="modal"
+                                                data-bs-target="#affiche-apercu"
+                                                data-affiche="{{ animation.affiche }}"
+                                                data-titre="{{ animation.nom }}"
+                                            >
+                                                <i class="fa-regular fa-image"></i> Voir l'affiche<span class="visually-hidden"> : {{ animation.nom }}</span>
+                                            </a>
+                                        {% endif %}
+                                    </div>
+                                {% else %}
+                                    <p class="animation-a-venir">
+                                        <i class="fa-regular fa-clock"></i> Affiche et inscription bientôt disponibles.
+                                    </p>
+                                {% endif %}
+                            {% endunless %}
+                        </div>
+                        {% if animation.affiche %}
+                            <a
+                                class="animation-affiche"
+                                href="{{ animation.affiche }}"
+                                data-bs-toggle="modal"
+                                data-bs-target="#affiche-apercu"
+                                data-affiche="{{ animation.affiche }}"
+                                data-titre="{{ animation.nom }}"
+                                tabindex="-1"
+                                aria-hidden="true"
+                            >
+                                <img src="{{ animation.affiche }}" alt="" loading="lazy" />
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </li>
+        {% endfor %}
+    </ol>
+
+    <section class="carte-info mb-4" aria-labelledby="hiver-question-titre">
+        <h2 class="carte-info-titre" id="hiver-question-titre">
+            <i class="fa-solid fa-circle-question"></i> Une question&nbsp;?
+        </h2>
+        <p>N'hésitez pas à nous écrire pour toute question sur ces animations.</p>
+        <a class="btn btn-doc" href="mailto:{{ site.data.club.email }}?subject=Animations d'hiver">
+            <i class="fa-regular fa-envelope"></i> Nous contacter
+        </a>
+    </section>
+</div>
+
+{% comment %} Aperçu de l'affiche, commun à toutes les animations : le bouton cliqué y place son image. {% endcomment %}
+<div class="modal fade" id="affiche-apercu" tabindex="-1" aria-labelledby="affiche-apercu-titre" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg modal-fullscreen-sm-down">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title h5" id="affiche-apercu-titre">Affiche</h2>
+                <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fermer"></button>
+            </div>
+            <div class="modal-body text-center">
+                <img class="affiche-apercu-image" src="" alt="" />
+            </div>
+            <div class="modal-footer">
+                <a class="btn btn-doc affiche-apercu-ouvrir" href="#" target="_blank" rel="noopener">
+                    <i class="fa-solid fa-up-right-and-down-left-from-center"></i> Ouvrir en grand<span class="visually-hidden"> (nouvel onglet)</span>
+                </a>
+                <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fermer</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    (function () {
+        function pad(n) {
+            return String(n).padStart(2, "0");
+        }
+
+        var now = new Date();
+        var today = now.getFullYear() + "-" + pad(now.getMonth() + 1) + "-" + pad(now.getDate());
+
+        // Statut de chaque animation, calculé dans le navigateur pour rester à jour
+        // sans reconstruire le site.
+        var prochaine = null;
+        document.querySelectorAll(".animation").forEach(function (animation) {
+            var statut = animation.querySelector(".regate-statut");
+            if (animation.dataset.annulee) {
+                return;
+            }
+            if (animation.dataset.fin < today) {
+                animation.classList.add("regate-passee");
+                statut.textContent = "Passée";
+            } else if (animation.dataset.debut === today) {
+                animation.classList.add("regate-en-cours");
+                statut.textContent = "Aujourd'hui";
+                prochaine = prochaine || animation;
+            } else if (!prochaine) {
+                animation.classList.add("regate-prochaine");
+                statut.innerHTML = '<i class="fa-solid fa-star"></i> Prochaine';
+                prochaine = animation;
+            }
+        });
+
+        // Aperçu de l'affiche : on y place l'image de l'animation choisie.
+        var apercu = document.getElementById("affiche-apercu");
+        apercu.addEventListener("show.bs.modal", function (event) {
+            var lien = event.relatedTarget;
+            var titre = "Affiche : " + lien.dataset.titre;
+            apercu.querySelector(".modal-title").textContent = titre;
+            var image = apercu.querySelector(".affiche-apercu-image");
+            image.src = lien.dataset.affiche;
+            image.alt = titre;
+            apercu.querySelector(".affiche-apercu-ouvrir").href = lien.dataset.affiche;
+        });
+    })();
+</script>

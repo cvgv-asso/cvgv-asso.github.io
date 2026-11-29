@@ -54,6 +54,32 @@
 }
 </script>
 
+{% elsif page.url contains "/animations-hiver" %}
+{% assign animations_seo = site.data["animations-hiver"].animations | sort: "date" %}
+<script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@graph": [{% for animation in animations_seo %}{% unless forloop.first %},{% endunless %}
+        {
+            "@type": "Event",
+            "name": {{ animation.nom | jsonify }},
+            {% if animation.description %}"description": {{ animation.description | jsonify }},{% endif %}
+            "startDate": "{{ animation.date | date: '%Y-%m-%d' }}",
+            "eventStatus": "https://schema.org/{% if animation.annulee %}EventCancelled{% else %}EventScheduled{% endif %}",
+            "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
+            "location": {
+                "@type": "Place",
+                "name": {{ animation.lieu | jsonify }},
+                "address": { "@type": "PostalAddress", "addressLocality": "Saint-Gilles-Croix-de-Vie", "addressRegion": "Vendée", "addressCountry": "FR" }
+            },
+            {% if animation.affiche %}"image": "{{ animation.affiche | uri_escape | prepend: site.url }}",{% endif %}
+            "url": "{{ site.url }}/animations-hiver.html#{{ animation.id }}",
+            "organizer": {{ club }}
+        }{% endfor %}
+    ]
+}
+</script>
+
 {% elsif page.url == "/habitable/regates.html" %}
 {% assign regates_seo = site.data["regates-habitables"].regates | sort: "debut" %}
 <script type="application/ld+json">

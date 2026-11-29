@@ -212,6 +212,17 @@
                                 </li>
                             {% endif %}
                         {% endfor %}
+                        {% if site.data["animations-hiver"].en_avant %}
+                            <li class="nav-item">
+                                <a
+                                    class="nav-link nav-hiver{% if url_page == "/animations-hiver" %} active{% endif %}"
+                                    {% if url_page == "/animations-hiver" %} aria-current="page"{% endif %}
+                                    href="/animations-hiver.html"
+                                    >
+                                        <i class="fa-regular fa-snowflake"></i>&nbsp;Animations d'hiver
+                                </a>
+                            </li>
+                        {% endif %}
                         <li class="nav-item">
                             <a class="nav-link" href="{{ site.data.club.calendrier_pdf }}">
                                 <i class="fa-regular fa-calendar"></i>&nbsp;Calendrier {{ site.data.club.annee_civile }}<span class="visually-hidden"> (PDF)</span>

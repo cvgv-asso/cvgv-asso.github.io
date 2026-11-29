@@ -1,0 +1,62 @@
+# Animations d'hiver, affichées sur /animations-hiver.html
+# (et la prochaine animation sur la page d'accueil).
+#
+# en_avant : true pour afficher le lien dans le menu et la carte sur l'accueil.
+#            Repasser à false une fois la saison terminée.
+#
+# Pour chaque animation :
+#   id          : identifiant court, sans accent ni espace ; sert d'ancre
+#                 (ex. /animations-hiver.html#galette)
+#   nom         : titre affiché
+#   date        : jour (AAAA-MM-JJ), sert au tri et au statut « Prochaine »
+#   heure       : heure affichée (ex. "17h")
+#   lieu        : lieu affiché
+#   description : texte court (facultatif)
+#   affiche     : image de l'affiche, à déposer dans /assets/animations-hiver/
+#                 (facultatif, ex. /assets/animations-hiver/galette.webp)
+#   inscription : lien d'inscription, HelloAsso ou autre (facultatif)
+#   annulee     : true si l'animation est annulée (facultatif)
+
+saison: Hiver 2026-2027
+en_avant: true
+
+animations:
+    - id: coureurs-au-large
+      nom: Rencontre avec nos coureurs au large
+      date: 2026-12-22
+      heure: "18h30"
+      lieu: Les Alizés
+      description: >-
+          Présentation et échanges avec nos coureurs et coureuses au large :
+          Alex Jongh, Nicolas Le Coz, Amaury Guérin et Oriane Guérin.
+
+    - id: galette
+      nom: Galette des rois
+      date: 2027-01-09
+      heure: "17h"
+      lieu: La Petite Gare
+
+    - id: premiers-secours
+      nom: Formation premiers secours
+      date: 2027-01-23
+      heure: "15h"
+      lieu: Salle du club
+
+    - id: quizz
+      nom: Le Quizz des RCV !
+      date: 2027-02-06
+      heure: "15h"
+      lieu: Salle du club
+
+    - id: atelier-couture-matelotage
+      nom: Atelier couture et matelotage
+      date: 2027-02-20
+      heure: "15h"
+      lieu: La Petite Gare
+      description: Fabrication de sacs et matelotage.
+
+    - id: assemblee-generale
+      nom: Assemblée générale
+      date: 2027-03-06
+      heure: "17h"
+      lieu: La Petite Gare

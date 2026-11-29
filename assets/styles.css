@@ -1763,3 +1763,56 @@ main:focus {
     background: linear-gradient(135deg, #024e82, #1a64a0);
     color: #fff;
 }
+
+/* Animations d'hiver : frise des régates, avec l'affiche à droite du texte */
+
+.animation {
+    /* L'ancre d'une animation ne passe pas sous le menu fixe */
+    scroll-margin-top: 5rem;
+}
+
+.animation-corps {
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+}
+
+.animation-texte {
+    flex: 1;
+    min-width: 0;
+}
+
+.animation-description {
+    margin-bottom: 0.5rem;
+}
+
+.animation-a-venir {
+    margin-bottom: 0;
+    font-size: 0.9rem;
+    font-style: italic;
+    color: #5f6b76;
+}
+
+.animation-affiche {
+    flex: 0 0 72px;
+    border-radius: 0.35rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(2, 78, 130, 0.2);
+}
+
+.animation-affiche img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+@media (min-width: 768px) {
+    .animation-affiche {
+        flex-basis: 120px;
+    }
+}
+
+/* Carte « Animations d'hiver » de l'accueil */
+.carte-une-hiver {
+    border-left-color: #5b9bd5;
+}
