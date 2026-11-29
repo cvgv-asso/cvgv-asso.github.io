@@ -45,7 +45,19 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                 <div class="regate-contenu">
                     <div class="animation-corps">
                         <div class="animation-texte">
-                            <h2 class="regate-nom">{{ animation.nom }}</h2>
+                            <div class="animation-titre">
+                                <h2 class="regate-nom">{{ animation.nom }}</h2>
+                                <button
+                                    type="button"
+                                    class="animation-partage"
+                                    data-lien="{{ site.url }}/animations-hiver.html#{{ animation.id }}"
+                                    title="Copier le lien à partager"
+                                >
+                                    <i class="fa-solid fa-link" aria-hidden="true"></i>
+                                    <span class="animation-partage-texte" aria-live="polite">Copier le lien</span>
+                                    <span class="visually-hidden"> vers : {{ animation.nom }}</span>
+                                </button>
+                            </div>
                             <p class="regate-infos">
                                 <span class="text-muted"><i class="fa-regular fa-calendar"></i> {{ date_longue }} à {{ animation.heure }}</span>
                                 <span class="text-muted"><i class="fa-solid fa-location-dot"></i> {{ animation.lieu }}</span>
@@ -186,6 +198,50 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                 statut.innerHTML = '<i class="fa-solid fa-star"></i> Prochaine';
                 prochaine = animation;
             }
+        });
+
+        // Bouton « Copier le lien » : copie l'adresse de l'animation et le confirme quelques secondes.
+        function copier(texte) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(texte);
+            }
+            // Repli pour les navigateurs sans presse-papiers asynchrone.
+            return new Promise(function (resolve, reject) {
+                var zone = document.createElement("textarea");
+                zone.value = texte;
+                zone.setAttribute("readonly", "");
+                zone.style.position = "fixed";
+                zone.style.opacity = "0";
+                document.body.appendChild(zone);
+                zone.select();
+                var ok = document.execCommand("copy");
+                zone.remove();
+                ok ? resolve() : reject();
+            });
+        }
+        document.querySelectorAll(".animation-partage").forEach(function (bouton) {
+            var texte = bouton.querySelector(".animation-partage-texte");
+            var icone = bouton.querySelector("i");
+            var minuterie;
+            bouton.addEventListener("click", function () {
+                copier(bouton.dataset.lien).then(
+                    function () {
+                        bouton.classList.add("animation-partage-copie");
+                        icone.className = "fa-solid fa-check";
+                        texte.textContent = "Lien copié";
+                    },
+                    function () {
+                        // Copie impossible : on affiche l'adresse pour la copier à la main.
+                        window.prompt("Copiez ce lien :", bouton.dataset.lien);
+                    }
+                );
+                clearTimeout(minuterie);
+                minuterie = setTimeout(function () {
+                    bouton.classList.remove("animation-partage-copie");
+                    icone.className = "fa-solid fa-link";
+                    texte.textContent = "Copier le lien";
+                }, 2500);
+            });
         });
 
         // Aperçu de l'affiche : on y place l'image de l'animation choisie.
