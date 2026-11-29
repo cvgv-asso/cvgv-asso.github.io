@@ -17,6 +17,8 @@
 #   inscription : lien d'inscription, HelloAsso ou autre (facultatif)
 #   sans_inscription : true si l'animation est ouverte sans inscription
 #                 (affiche « Sans inscription » au lieu d'attendre un lien)
+#   ouvert_a_tous : true si l'animation est ouverte aux non-membres
+#                 (sinon elle est réservée aux membres du club)
 #   annulee     : true si l'animation est annulée (facultatif)
 
 saison: Hiver 2026-2027
@@ -40,6 +42,7 @@ animations:
     date: 2027-01-09
     heure: "17h"
     lieu: La Petite Gare
+    ouvert_a_tous: true
     sans_inscription: true
     description: >-
       Ouvrons l'année ensemble autour de la traditionnelle galette des rois !

@@ -20,7 +20,8 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
         <p class="voile-accroche mb-0">
             L'hiver est moins propice aux navigations&nbsp;: on se retrouve
             à terre pour garder le contact et l'activité jusqu'à la reprise
-            de la saison. Ouvert à tous les membres du club&nbsp;!
+            de la saison. Les animations sont réservées aux membres du club,
+            sauf mention «&nbsp;Ouvert à tout le monde&nbsp;».
         </p>
     </section>
 
@@ -48,6 +49,9 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                             <p class="regate-infos">
                                 <span class="text-muted"><i class="fa-regular fa-calendar"></i> {{ date_longue }} à {{ animation.heure }}</span>
                                 <span class="text-muted"><i class="fa-solid fa-location-dot"></i> {{ animation.lieu }}</span>
+                                {% if animation.ouvert_a_tous %}
+                                    <span class="regate-type animation-ouverte"><i class="fa-solid fa-users"></i> Ouvert à tout le monde</span>
+                                {% endif %}
                                 {% if animation.sans_inscription %}
                                     <span class="regate-type animation-libre"><i class="fa-solid fa-door-open"></i> Sans inscription</span>
                                 {% endif %}

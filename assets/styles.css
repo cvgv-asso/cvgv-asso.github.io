@@ -1817,6 +1817,11 @@ main:focus {
     color: #1d6b35;
 }
 
+.animation-ouverte {
+    background-color: #fff4cc;
+    color: #7a5a00;
+}
+
 /* Carte « Animations d'hiver » de l'accueil */
 .carte-une-hiver {
     border-left-color: #5b9bd5;
