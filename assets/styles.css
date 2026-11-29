@@ -1766,8 +1766,8 @@ main:focus {
 
 /* Animations d'hiver : frise des régates, avec l'affiche à droite du texte */
 
-.animation {
-    /* L'ancre d'une animation ne passe pas sous le menu fixe */
+.regate {
+    /* L'ancre d'une régate ou d'une animation ne passe pas sous le menu fixe */
     scroll-margin-top: 5rem;
 }
 

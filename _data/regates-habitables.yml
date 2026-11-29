@@ -1,6 +1,12 @@
 # Calendrier des régates habitables, affiché sur /habitable/regates.html.
 #
 # Pour chaque régate :
+#   id        : identifiant court, sans accent ni espace (facultatif, sinon tiré
+#               du nom) ; sert d'ancre (ex. /habitable/regates.html#ccpv).
+#               Pour une régate sans page dédiée, créer aussi
+#               habitable/regates/<debut>-<id>.html sur le modèle des
+#               fichiers existants : le bouton « Copier le lien » partage alors
+#               une adresse avec un aperçu propre à la régate sur les réseaux.
 #   nom       : nom affiché
 #   debut     : premier jour (AAAA-MM-JJ), sert au tri et au statut
 #   fin       : dernier jour (facultatif, sinon égal à debut)
@@ -24,7 +30,8 @@ documents_entrainement: &documents_entrainement
       lien: /assets/habitable/regates/Parcours Habitables CVGV 2026.pdf
 
 regates:
-    - nom: Régate d'entraînement - J1
+    - id: entrainement-j1
+      nom: Régate d'entraînement - J1
       debut: 2026-03-14
       fin: 2026-03-15
       dates: 14 et/ou 15 mars 2026
@@ -32,7 +39,8 @@ regates:
       type: entrainement
       documents: *documents_entrainement
 
-    - nom: Régate d'entraînement - J2
+    - id: entrainement-j2
+      nom: Régate d'entraînement - J2
       debut: 2026-03-28
       fin: 2026-03-29
       dates: 28 et/ou 29 mars 2026
@@ -40,7 +48,8 @@ regates:
       type: entrainement
       documents: *documents_entrainement
 
-    - nom: Régate d'entraînement - J3
+    - id: entrainement-j3
+      nom: Régate d'entraînement - J3
       debut: 2026-04-18
       fin: 2026-04-19
       dates: 18 et/ou 19 avril 2026
@@ -48,14 +57,16 @@ regates:
       type: entrainement
       documents: *documents_entrainement
 
-    - nom: La Vendéenne de Bourgenay - 1ère manche du championnat habitable de Vendée
+    - id: vendeenne-de-bourgenay
+      nom: La Vendéenne de Bourgenay - 1ère manche du championnat habitable de Vendée
       debut: 2026-04-12
       dates: 12 avril 2026
       lieu: Bourgenay (Talmont-Saint-Hilaire)
       type: championnat
       page: https://cdv85.fr/cvh/
 
-    - nom: S.R.I.N - 2ème manche du championnat habitable de Vendée
+    - id: srin
+      nom: S.R.I.N - 2ème manche du championnat habitable de Vendée
       debut: 2026-04-26
       dates: 26 avril 2026
       lieu: Noirmoutier
@@ -78,14 +89,16 @@ regates:
       page: /habitable/regates/femmes-a-la-barre.html
       annulee: true
 
-    - nom: SNSablais (T.P.O 3) - 3ème manche du championnat habitable de Vendée
+    - id: snsablais-tpo3
+      nom: SNSablais (T.P.O 3) - 3ème manche du championnat habitable de Vendée
       debut: 2026-06-14
       dates: 14 juin 2026
       lieu: Les Sables-d'Olonne
       type: championnat
       page: https://cdv85.fr/cvh/
 
-    - nom: Course Croisière des Ports Vendéens (CCPV)
+    - id: ccpv
+      nom: Course Croisière des Ports Vendéens (CCPV)
       debut: 2026-06-26
       fin: 2026-07-01
       dates: 26 juin au 1er juillet 2026
@@ -93,7 +106,8 @@ regates:
       type: evenement
       page: https://portsvendeens.fr/
 
-    - nom: Homard Cup - 4ème manche du championnat habitable de Vendée
+    - id: homard-cup
+      nom: Homard Cup - 4ème manche du championnat habitable de Vendée
       debut: 2026-07-19
       dates: 19 juillet 2026
       lieu: L'Île-d'Yeu

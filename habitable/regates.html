@@ -43,19 +43,35 @@ description: "Calendrier des régates habitables du CVGV et du championnat de Ve
             {% if regate.page contains "://" %}
                 {% assign externe = true %}
             {% endif %}
-            <li class="regate{% if regate.annulee %} regate-annulee{% endif %}" data-debut="{{ debut }}" data-fin="{{ fin }}" data-nom="{{ regate.nom }}"{% if regate.annulee %} data-annulee="true"{% endif %}>
+            {% comment %}
+                Lien à partager : la page dédiée de la régate, sinon sa page de partage
+                (habitable/regates/<debut>-<id>.html, aperçu sur les réseaux), sinon son ancre.
+            {% endcomment %}
+            {% assign ancre = regate.id | default: regate.nom | slugify: "latin" %}
+            {% assign page_partage = site.pages | where: "regate", ancre | first %}
+            {% if regate.page and externe == false %}
+                {% capture lien_partage %}{{ site.url }}{{ regate.page }}{% endcapture %}
+            {% elsif page_partage %}
+                {% capture lien_partage %}{{ site.url }}{{ page_partage.url }}{% unless page_partage.url contains ".html" %}.html{% endunless %}{% endcapture %}
+            {% else %}
+                {% capture lien_partage %}{{ site.url }}/habitable/regates.html#{{ ancre }}{% endcapture %}
+            {% endif %}
+            <li class="regate{% if regate.annulee %} regate-annulee{% endif %}" id="{{ ancre }}" data-debut="{{ debut }}" data-fin="{{ fin }}" data-nom="{{ regate.nom }}"{% if regate.annulee %} data-annulee="true"{% endif %}>
                 <div class="regate-date" aria-hidden="true">
                     <span class="regate-jour">{{ regate.debut | date: "%-d" }}</span>
                     <span class="regate-mois">{{ mois[index_mois] }}</span>
                 </div>
                 <div class="regate-contenu">
-                    <h3 class="regate-nom">
-                        {% if regate.page %}
-                            <a href="{{ regate.page }}"{% if externe %} rel="external"{% endif %}>{{ regate.nom }}</a>
-                        {% else %}
-                            {{ regate.nom }}
-                        {% endif %}
-                    </h3>
+                    <div class="titre-partage">
+                        <h3 class="regate-nom">
+                            {% if regate.page %}
+                                <a href="{{ regate.page }}"{% if externe %} rel="external"{% endif %}>{{ regate.nom }}</a>
+                            {% else %}
+                                {{ regate.nom }}
+                            {% endif %}
+                        </h3>
+                        {% include bouton-partage.html lien=lien_partage nom=regate.nom %}
+                    </div>
                     <p class="regate-infos">
                         <span class="text-muted"><i class="fa-regular fa-calendar"></i> {{ regate.dates }}</span>
                         {% if regate.lieu %}
@@ -137,3 +153,5 @@ description: "Calendrier des régates habitables du CVGV et du championnat de Ve
         });
     })();
 </script>
+
+{% include script-partage.html %}

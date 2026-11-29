@@ -1,0 +1,30 @@
+---
+layout: null
+---
+{% comment %}
+    Adresse de partage d'une régate du calendrier sans page dédiée
+    (habitable/regates/<date>-<ancre>.html) : aperçu propre à la régate
+    sur les réseaux sociaux. L'ancre est l'« id » de la régate dans
+    _data/regates-habitables.yml, ou à défaut son nom simplifié.
+{% endcomment %}
+{% assign regate = nil %}
+{% for candidate in site.data["regates-habitables"].regates %}
+    {% assign ancre_candidate = candidate.id | default: candidate.nom | slugify: "latin" %}
+    {% if ancre_candidate == page.regate %}
+        {% assign regate = candidate %}
+        {% break %}
+    {% endif %}
+{% endfor %}
+{% if regate %}
+    {% capture cible %}/habitable/regates.html#{{ page.regate }}{% endcapture %}
+    {% case regate.type %}
+        {% when "championnat" %}{% assign type_regate = "Championnat habitable de Vendée" %}
+        {% when "evenement" %}{% assign type_regate = "Régate habitable" %}
+        {% else %}{% assign type_regate = "Régate d'entraînement du CVGV" %}
+    {% endcase %}
+    {% capture description %}{% if regate.annulee %}Annulée. {% endif %}{{ regate.dates }}{% if regate.lieu %}, {{ regate.lieu }}{% endif %}. {{ type_regate }}, au calendrier des régates habitables du CVGV.{% endcapture %}
+    {% capture resume %}{{ regate.nom }} : {{ regate.dates }}{% if regate.lieu %}, {{ regate.lieu }}{% endif %}.{% endcapture %}
+    {% include page-partage.html titre=regate.nom description=description cible=cible resume=resume lien_texte="Voir la régate" %}
+{% else %}
+    {% include page-partage.html titre="Régates habitables" description="Calendrier des régates habitables du CVGV." cible="/habitable/regates.html" resume="Régates habitables." lien_texte="Voir le calendrier" %}
+{% endif %}
