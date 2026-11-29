@@ -1,0 +1,9 @@
+{%- comment -%}
+    Date et heure d'une animation d'hiver en toutes lettres (ex. « Samedi 9 janvier à 17h »).
+    Usage : {% include quand-animation.html animation=animation %}
+{%- endcomment -%}
+{%- assign jours_animation = "dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi" | split: "," -%}
+{%- assign mois_animation = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," -%}
+{%- assign index_jour_animation = include.animation.date | date: "%w" | plus: 0 -%}
+{%- assign index_mois_animation = include.animation.date | date: "%-m" | minus: 1 -%}
+{{- jours_animation[index_jour_animation] | capitalize }} {{ include.animation.date | date: "%-d" }} {{ mois_animation[index_mois_animation] }} à {{ include.animation.heure -}}

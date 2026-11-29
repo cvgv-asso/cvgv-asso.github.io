@@ -7,8 +7,6 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
 {% comment %} Programme lu depuis _data/animations-hiver.yml. {% endcomment %}
 {% assign hiver = site.data["animations-hiver"] %}
 {% assign animations = hiver.animations | sort: "date" %}
-{% assign jours = "dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi" | split: "," %}
-{% assign mois_longs = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
 {% assign mois = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," %}
 
 <div class="container">
@@ -28,9 +26,7 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
     <ol class="regates animations list-unstyled mb-5">
         {% for animation in animations %}
             {% assign date = animation.date | date: "%Y-%m-%d" %}
-            {% assign index_jour = animation.date | date: "%w" | plus: 0 %}
             {% assign index_mois = animation.date | date: "%-m" | minus: 1 %}
-            {% capture date_longue %}{{ jours[index_jour] | capitalize }} {{ animation.date | date: "%-d" }} {{ mois_longs[index_mois] }}{% endcapture %}
             <li
                 class="regate animation{% if animation.annulee %} regate-annulee{% endif %}"
                 id="{{ animation.id }}"
@@ -59,7 +55,7 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                                 </button>
                             </div>
                             <p class="regate-infos">
-                                <span class="text-muted"><i class="fa-regular fa-calendar"></i> {{ date_longue }} à {{ animation.heure }}</span>
+                                <span class="text-muted"><i class="fa-regular fa-calendar"></i> {% include quand-animation.html animation=animation %}</span>
                                 <span class="text-muted"><i class="fa-solid fa-location-dot"></i> {{ animation.lieu }}</span>
                                 {% if animation.ouvert_a_tous %}
                                     <span class="regate-type animation-ouverte"><i class="fa-solid fa-users"></i> Ouvert à tout le monde</span>

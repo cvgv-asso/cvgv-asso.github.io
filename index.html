@@ -285,10 +285,8 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
 </section>
 
 {% comment %} Animations d'hiver, pour la carte « Animations d'hiver ». {% endcomment %}
-{% assign jours = "dimanche,lundi,mardi,mercredi,jeudi,vendredi,samedi" | split: "," %}
-{% assign mois_longs = "janvier,février,mars,avril,mai,juin,juillet,août,septembre,octobre,novembre,décembre" | split: "," %}
 <script type="application/json" id="animations-donnees">
-[{% for animation in animations_hiver %}{% unless forloop.first %},{% endunless %}{% assign index_jour = animation.date | date: "%w" | plus: 0 %}{% assign index_mois = animation.date | date: "%-m" | minus: 1 %}{"nom": {{ animation.nom | jsonify }}, "date": "{{ animation.date | date: '%Y-%m-%d' }}", "quand": "{{ jours[index_jour] | capitalize }} {{ animation.date | date: '%-d' }} {{ mois_longs[index_mois] }} à {{ animation.heure }}", "lieu": {{ animation.lieu | jsonify }}, "id": {{ animation.id | jsonify }}, "annulee": {% if animation.annulee %}true{% else %}false{% endif %}}{% endfor %}]
+[{% for animation in animations_hiver %}{% unless forloop.first %},{% endunless %}{"nom": {{ animation.nom | jsonify }}, "date": "{{ animation.date | date: '%Y-%m-%d' }}", "quand": "{% include quand-animation.html animation=animation %}", "lieu": {{ animation.lieu | jsonify }}, "id": {{ animation.id | jsonify }}, "annulee": {% if animation.annulee %}true{% else %}false{% endif %}}{% endfor %}]
 </script>
 <script>
     (function () {
