@@ -80,7 +80,7 @@
 }
 </script>
 
-{% elsif page.url == "/habitable/regates.html" %}
+{% elsif page.url contains "/habitable/regates" and page.layout != "regate" %}
 {% assign regates_seo = site.data["regates-habitables"].regates | sort: "debut" %}
 <script type="application/ld+json">
 {
