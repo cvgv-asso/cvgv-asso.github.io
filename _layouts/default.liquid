@@ -223,11 +223,13 @@
                                 </a>
                             </li>
                         {% endif %}
-                        <li class="nav-item">
-                            <a class="nav-link" href="{{ site.data.club.calendrier_pdf }}">
-                                <i class="fa-regular fa-calendar"></i>&nbsp;Calendrier {{ site.data.club.annee_civile }}<span class="visually-hidden"> (PDF)</span>
-                            </a>
-                        </li>
+                        {% if site.data.club.calendrier_pdf %}
+                            <li class="nav-item">
+                                <a class="nav-link" href="{{ site.data.club.calendrier_pdf }}">
+                                    <i class="fa-regular fa-calendar"></i>&nbsp;Calendrier {{ site.data.club.annee_civile }}<span class="visually-hidden"> (PDF)</span>
+                                </a>
+                            </li>
+                        {% endif %}
                         <li class="nav-item">
                             <a
                                 class="nav-link nav-boutique{% if url_page == "/boutique" %} active{% endif %}"

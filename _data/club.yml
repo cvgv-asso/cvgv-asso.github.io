@@ -14,7 +14,8 @@ annee_scolaire: "2025-2026"
 annee_civile: 2026
 
 # Calendrier des activités, lien « Calendrier » du menu.
-calendrier_pdf: /assets/calendrier-2026.pdf
+# Laisser vide pour masquer le lien (ex. : calendrier_pdf: /assets/calendrier-2027.pdf).
+calendrier_pdf:
 
 # Voile légère : tarifs et séances de chaque groupe.
 # « seances » : une période par ligne.
