@@ -1,6 +1,8 @@
 {%- comment -%}
     Bouton « Copier le lien » d'un évènement (animation d'hiver, régate).
-    Usage : {% include bouton-partage.html lien=url_complete nom=nom_evenement %}
+    Usage : {% include bouton-partage.html lien=chemin nom=nom_evenement %}
+    « lien » est un chemin (/animations-hiver/…) : le navigateur le complète avec
+    l'adresse du site affiché (cvgv.org en ligne, localhost en local).
     Le comportement est dans _includes/script-partage.html, à inclure une fois par page.
 {%- endcomment -%}
 <button

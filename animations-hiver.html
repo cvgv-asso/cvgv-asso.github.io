@@ -30,9 +30,9 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
             {% comment %} Lien à partager : la page de partage de l'animation si elle existe (aperçu sur les réseaux), sinon son ancre. {% endcomment %}
             {% assign page_partage = site.pages | where: "animation", animation.id | first %}
             {% if page_partage %}
-                {% capture lien_partage %}{{ site.url }}{{ page_partage.url }}{% unless page_partage.url contains ".html" %}.html{% endunless %}{% endcapture %}
+                {% capture lien_partage %}{{ page_partage.url }}{% unless page_partage.url contains ".html" %}.html{% endunless %}{% endcapture %}
             {% else %}
-                {% capture lien_partage %}{{ site.url }}/animations-hiver.html#{{ animation.id }}{% endcapture %}
+                {% capture lien_partage %}/animations-hiver.html#{{ animation.id }}{% endcapture %}
             {% endif %}
             <li
                 class="regate animation{% if animation.annulee %} regate-annulee{% endif %}"

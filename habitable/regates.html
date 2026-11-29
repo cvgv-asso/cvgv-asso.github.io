@@ -50,11 +50,11 @@ description: "Calendrier des régates habitables du CVGV et du championnat de Ve
             {% assign ancre = regate.id | default: regate.nom | slugify: "latin" %}
             {% assign page_partage = site.pages | where: "regate", ancre | first %}
             {% if regate.page and externe == false %}
-                {% capture lien_partage %}{{ site.url }}{{ regate.page }}{% endcapture %}
+                {% capture lien_partage %}{{ regate.page }}{% endcapture %}
             {% elsif page_partage %}
-                {% capture lien_partage %}{{ site.url }}{{ page_partage.url }}{% unless page_partage.url contains ".html" %}.html{% endunless %}{% endcapture %}
+                {% capture lien_partage %}{{ page_partage.url }}{% unless page_partage.url contains ".html" %}.html{% endunless %}{% endcapture %}
             {% else %}
-                {% capture lien_partage %}{{ site.url }}/habitable/regates.html#{{ ancre }}{% endcapture %}
+                {% capture lien_partage %}/habitable/regates.html#{{ ancre }}{% endcapture %}
             {% endif %}
             <li class="regate{% if regate.annulee %} regate-annulee{% endif %}" id="{{ ancre }}" data-debut="{{ debut }}" data-fin="{{ fin }}" data-nom="{{ regate.nom }}"{% if regate.annulee %} data-annulee="true"{% endif %}>
                 <div class="regate-date" aria-hidden="true">

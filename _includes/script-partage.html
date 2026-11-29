@@ -23,8 +23,9 @@
             var texte = bouton.querySelector(".bouton-partage-texte");
             var icone = bouton.querySelector("i");
             var minuterie;
+            var lien = new URL(bouton.dataset.lien, location.href).href;
             bouton.addEventListener("click", function () {
-                copier(bouton.dataset.lien).then(
+                copier(lien).then(
                     function () {
                         bouton.classList.add("bouton-partage-copie");
                         icone.className = "fa-solid fa-check";
@@ -32,7 +33,7 @@
                     },
                     function () {
                         // Copie impossible : on affiche l'adresse pour la copier à la main.
-                        window.prompt("Copiez ce lien :", bouton.dataset.lien);
+                        window.prompt("Copiez ce lien :", lien);
                     }
                 );
                 clearTimeout(minuterie);
