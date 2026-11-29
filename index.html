@@ -13,11 +13,6 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
 {% assign defi_resultats = site.data["defi-pilours-sablaire"][defi_annee] | sort: "temps_compense" %}
 {% assign hiver = site.data["animations-hiver"] %}
 {% assign animations_hiver = hiver.animations | sort: "date" %}
-{% if hiver.en_avant %}
-    {% assign colonne_une = "col-md-6 col-lg-4" %}
-{% else %}
-    {% assign colonne_une = "col-md-6" %}
-{% endif %}
 
 <div class="container">
     <section class="page-banner accueil-hero rounded-3 mb-4" aria-labelledby="accueil-titre">
@@ -55,7 +50,7 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
         <h2 class="accueil-section-titre" id="une-titre">À la une</h2>
         <div class="row g-3">
             {% if hiver.en_avant %}
-                <div class="{{ colonne_une }}">
+                <div class="col-md-6 col-lg">
                     <article class="carte-une carte-une-hiver h-100" id="prochaine-animation">
                         <p class="carte-une-surtitre"><i class="fa-regular fa-snowflake"></i> Animations d'hiver</p>
                         {% comment %} Rendu de secours (au build) ; le navigateur affiche ensuite la prochaine animation. {% endcomment %}
@@ -72,10 +67,11 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
                     </article>
                 </div>
             {% endif %}
-            <div class="{{ colonne_une }}">
+            {% comment %} Masquée tant qu'aucune régate n'est à venir : le navigateur l'affiche s'il en trouve une. {% endcomment %}
+            <div class="col-md-6 col-lg d-none" id="colonne-prochaine-regate">
                 <article class="carte-une h-100" id="prochaine-regate">
                     <p class="carte-une-surtitre"><i class="fa-solid fa-flag-checkered"></i> Prochaine régate</p>
-                    {% comment %} Rendu de secours (au build) ; le navigateur affiche ensuite la vraie prochaine régate. {% endcomment %}
+                    {% comment %} Le navigateur remplace ce titre par celui de la prochaine régate. {% endcomment %}
                     <h3 class="carte-une-titre">
                         <a class="prochaine-regate-lien" href="/habitable/regates.html">Calendrier des régates</a>
                     </h3>
@@ -88,7 +84,7 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
                     </a>
                 </article>
             </div>
-            <div class="{{ colonne_une }}">
+            <div class="col-md-6 col-lg">
                 <article class="carte-une carte-une-defi h-100">
                     <p class="carte-une-surtitre"><i class="fa-solid fa-stopwatch"></i> Défi Pilours-Sablaire {{ defi_page.year }}</p>
                     {% if defi_resultats.size > 0 %}
@@ -342,6 +338,7 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
             return;
         }
 
+        document.getElementById("colonne-prochaine-regate").classList.remove("d-none");
         var carte = document.getElementById("prochaine-regate");
         var lien = carte.querySelector(".prochaine-regate-lien");
         lien.textContent = regate.nom;
