@@ -22,42 +22,52 @@
 saison: Hiver 2026-2027
 
 animations:
-    - id: coureurs-au-large
-      nom: Rencontre avec nos coureurs·euses au large
-      date: 2026-12-22
-      heure: "18h30"
-      lieu: Les Alizés
-      description: >-
-          Présentation et échanges avec nos coureurs et coureuses au large :
-          Alex Jongh, Nicolas Le Coz, Amaury Guérin et Oriane Guérin.
+  - id: coureurs-au-large
+    nom: Rencontre avec nos coureurs·euses au large
+    date: 2026-12-22
+    heure: "18h30"
+    lieu: Les Alizés
+    inscription: https://forms.gle/txkZUknpTDid2xng8
+    description: >-
+      Présentation et échanges avec nos coureurs et coureuses au large :
+      Alex Jongh, Nicolas Le Coz, Amaury Guérin et Oriane Guérin.
 
-    - id: galette
-      nom: Galette des rois
-      date: 2027-01-09
-      heure: "17h"
-      lieu: La Petite Gare
+  - id: galette
+    nom: Galette des rois
+    date: 2027-01-09
+    heure: "17h"
+    lieu: La Petite Gare
+    sans_inscription: true
+    description: >-
+      La traditionnelle Galette des Rois, l'occasion de vous présenter le calendrier 2027, de faire votre connaissance si vous voulez rejoindre le club, et d'imaginer ensemble de beaux projets pour l'année à venir !
 
-    - id: premiers-secours
-      nom: Formation premiers secours
-      date: 2027-01-23
-      heure: "15h"
-      lieu: Salle du club
+  - id: premiers-secours
+    nom: Formation premiers secours
+    date: 2027-01-23
+    heure: "15h"
+    lieu: Salle du club
 
-    - id: quizz
-      nom: Le Quizz des RCV !
-      date: 2027-02-06
-      heure: "15h"
-      lieu: Salle du club
+  - id: quizz
+    nom: Le Quizz des Règles de Courses à la Voile !
+    date: 2027-02-06
+    heure: "15h"
+    lieu: Salle du club
+    description: >-
+      Bon départ ! Bon départ ! Formez vos équipages et soyez les premiers à franchir la ligne d'arrivée sans pénalité !
 
-    - id: atelier-couture-matelotage
-      nom: Atelier couture et matelotage
-      date: 2027-02-20
-      heure: "15h"
-      lieu: La Petite Gare
-      description: Fabrication de sacs et matelotage.
+  - id: atelier-couture-matelotage
+    nom: Atelier couture et matelotage
+    date: 2027-02-20
+    heure: "15h"
+    lieu: La Petite Gare
+    description: >-
+      Fabrication de sacs maison avec Valérie et Matelotage avec une équipe de passionnés (plus d'informations à venir)
 
-    - id: assemblee-generale
-      nom: Assemblée générale
-      date: 2027-03-06
-      heure: "17h"
-      lieu: La Petite Gare
+  - id: assemblee-generale
+    nom: Assemblée générale
+    date: 2027-03-06
+    heure: "17h"
+    lieu: La Petite Gare
+    sans_inscription: true
+    description: >-
+      C'est l'heure du bilan, de vous présenter les compte-rendus d'activité des différentes sections et les projets à venir pour le club, avec en conclusion un verre de l'amitité.
