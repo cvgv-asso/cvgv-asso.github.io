@@ -13,6 +13,12 @@ order: 5
         <title>Défi Pilours-Sablaire</title>
         <meta name="robots" content="noindex, follow" />
         <link rel="canonical" href="{{ latest.url | prepend: site.url }}" />
+        <script>
+            // Redirection en JavaScript d'abord : certains navigateurs demandent
+            // une autorisation avant de suivre la balise « refresh » ci-dessous.
+            location.replace({{ latest.url | jsonify }});
+        </script>
+        <!-- Secours pour les navigateurs sans JavaScript -->
         <meta http-equiv="refresh" content="0; url={{ latest.url }}" />
     </head>
     <body>
