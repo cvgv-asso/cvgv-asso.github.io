@@ -1,0 +1,47 @@
+<script>
+    // Boutons « Copier le lien » : copie l'adresse de l'évènement et le confirme quelques secondes.
+    (function () {
+        function copier(texte) {
+            if (navigator.clipboard && window.isSecureContext) {
+                return navigator.clipboard.writeText(texte);
+            }
+            // Repli pour les navigateurs sans presse-papiers asynchrone.
+            return new Promise(function (resolve, reject) {
+                var zone = document.createElement("textarea");
+                zone.value = texte;
+                zone.setAttribute("readonly", "");
+                zone.style.position = "fixed";
+                zone.style.opacity = "0";
+                document.body.appendChild(zone);
+                zone.select();
+                var ok = document.execCommand("copy");
+                zone.remove();
+                ok ? resolve() : reject();
+            });
+        }
+        document.querySelectorAll(".bouton-partage").forEach(function (bouton) {
+            var texte = bouton.querySelector(".bouton-partage-texte");
+            var icone = bouton.querySelector("i");
+            var minuterie;
+            bouton.addEventListener("click", function () {
+                copier(bouton.dataset.lien).then(
+                    function () {
+                        bouton.classList.add("bouton-partage-copie");
+                        icone.className = "fa-solid fa-check";
+                        texte.textContent = "Lien copié";
+                    },
+                    function () {
+                        // Copie impossible : on affiche l'adresse pour la copier à la main.
+                        window.prompt("Copiez ce lien :", bouton.dataset.lien);
+                    }
+                );
+                clearTimeout(minuterie);
+                minuterie = setTimeout(function () {
+                    bouton.classList.remove("bouton-partage-copie");
+                    icone.className = "fa-solid fa-link";
+                    texte.textContent = "Copier le lien";
+                }, 2500);
+            });
+        });
+    })();
+</script>

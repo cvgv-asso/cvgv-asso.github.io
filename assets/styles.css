@@ -1782,7 +1782,8 @@ main:focus {
     min-width: 0;
 }
 
-.animation-titre {
+/* Titre d'un évènement suivi du bouton « Copier le lien » (animations, régates) */
+.titre-partage {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
@@ -1790,11 +1791,11 @@ main:focus {
     margin-bottom: 0.25rem;
 }
 
-.animation-titre .regate-nom {
+.titre-partage .regate-nom {
     margin-bottom: 0;
 }
 
-.animation-partage {
+.bouton-partage {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
@@ -1808,14 +1809,14 @@ main:focus {
     white-space: nowrap;
 }
 
-.animation-partage:hover {
+.bouton-partage:hover {
     border-color: var(--cvgv-blue);
     background-color: var(--cvgv-blue);
     color: #fff;
 }
 
-.animation-partage-copie,
-.animation-partage-copie:hover {
+.bouton-partage-copie,
+.bouton-partage-copie:hover {
     border-color: #1d6b35;
     background-color: #e3f4e8;
     color: #1d6b35;

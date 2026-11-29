@@ -1,0 +1,15 @@
+{%- comment -%}
+    Bouton « Copier le lien » d'un évènement (animation d'hiver, régate).
+    Usage : {% include bouton-partage.html lien=url_complete nom=nom_evenement %}
+    Le comportement est dans _includes/script-partage.html, à inclure une fois par page.
+{%- endcomment -%}
+<button
+    type="button"
+    class="bouton-partage"
+    data-lien="{{ include.lien }}"
+    title="Copier le lien à partager"
+>
+    <i class="fa-solid fa-link" aria-hidden="true"></i>
+    <span class="bouton-partage-texte" aria-live="polite">Copier le lien</span>
+    <span class="visually-hidden"> vers : {{ include.nom }}</span>
+</button>

@@ -2,50 +2,16 @@
 layout: null
 ---
 {% comment %}
-    Adresse de partage d'une animation d'hiver (animations-hiver/<date>-<id>.html).
-    Les réseaux sociaux ignorent la partie « #… » d'un lien : cette page leur donne
-    un aperçu propre à l'animation (titre, date, lieu, affiche), puis renvoie les
-    visiteurs vers l'animation sur la page /animations-hiver.html.
-    Redirection en JavaScript, sans balise « refresh » : les robots des réseaux la
-    suivraient et afficheraient l'aperçu de la page principale.
+    Adresse de partage d'une animation d'hiver (animations-hiver/<date>-<id>.html) :
+    aperçu propre à l'animation (titre, date, lieu, affiche) sur les réseaux sociaux.
 {% endcomment %}
 {% assign animation = site.data["animations-hiver"].animations | where: "id", page.animation | first %}
-{% assign cible = "/animations-hiver.html" %}
 {% if animation %}
-    {% assign cible = cible | append: "#" | append: animation.id %}
+    {% capture cible %}/animations-hiver.html#{{ animation.id }}{% endcapture %}
     {% capture quand %}{% include quand-animation.html animation=animation %}{% endcapture %}
     {% capture description %}{{ quand }}, {{ animation.lieu }}.{% if animation.description %} {{ animation.description }}{% endif %}{% endcapture %}
-    {% assign titre = animation.nom %}
+    {% capture resume %}{{ animation.nom }} : {{ quand }}, {{ animation.lieu }}.{% endcapture %}
+    {% include page-partage.html titre=animation.nom description=description image=animation.affiche cible=cible resume=resume lien_texte="Voir l'animation" %}
 {% else %}
-    {% assign description = "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-Vie." %}
-    {% assign titre = "Animations d'hiver" %}
+    {% include page-partage.html titre="Animations d'hiver" description="Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-Vie." cible="/animations-hiver.html" resume="Animations d'hiver." lien_texte="Voir les animations" %}
 {% endif %}
-{% assign description = description | strip_newlines | strip | truncate: 300, "…" %}
-{% assign image = animation.affiche | default: "/assets/partage.png" %}
-<!doctype html>
-<html lang="fr">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <title>{{ titre }} | CVGV</title>
-        <meta name="description" content="{{ description | escape }}" />
-        <meta name="robots" content="noindex, follow" />
-        <script>
-            location.replace({{ cible | jsonify }});
-        </script>
-
-        <!-- Aperçu sur les réseaux sociaux -->
-        <meta property="og:type" content="website" />
-        <meta property="og:locale" content="fr_FR" />
-        <meta property="og:site_name" content="{{ site.data.club.nom }}" />
-        <meta property="og:title" content="{{ titre | escape }}" />
-        <meta property="og:description" content="{{ description | escape }}" />
-        <meta property="og:url" content="{{ site.url }}{{ page.url }}{% unless page.url contains '.html' %}.html{% endunless %}" />
-        <meta property="og:image" content="{{ image | uri_escape | prepend: site.url }}" />
-        <meta name="twitter:card" content="summary_large_image" />
-    </head>
-    <body>
-        <p>{{ titre }}{% if quand %} : {{ quand }}, {{ animation.lieu }}{% endif %}.</p>
-        <p><a href="{{ cible }}">Voir l'animation</a></p>
-    </body>
-</html>

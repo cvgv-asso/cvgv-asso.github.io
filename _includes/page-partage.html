@@ -1,0 +1,38 @@
+{% comment %}
+    Page de partage d'un évènement : les réseaux sociaux ignorent la partie « #… »
+    d'un lien, cette page leur donne un aperçu propre à l'évènement, puis renvoie
+    les visiteurs vers l'évènement sur sa page.
+    Redirection en JavaScript, sans balise « refresh » : les robots des réseaux la
+    suivraient et afficheraient l'aperçu de la page principale.
+    Paramètres : titre, description, image, cible (adresse de l'évènement),
+    resume (une ligne affichée sans JavaScript), lien_texte.
+{% endcomment %}
+{% assign description_partage = include.description | strip_newlines | strip | truncate: 300, "…" %}
+{% assign image_partage = include.image | default: "/assets/partage.png" %}
+<!doctype html>
+<html lang="fr">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{{ include.titre }} | CVGV</title>
+        <meta name="description" content="{{ description_partage | escape }}" />
+        <meta name="robots" content="noindex, follow" />
+        <script>
+            location.replace({{ include.cible | jsonify }});
+        </script>
+
+        <!-- Aperçu sur les réseaux sociaux -->
+        <meta property="og:type" content="website" />
+        <meta property="og:locale" content="fr_FR" />
+        <meta property="og:site_name" content="{{ site.data.club.nom }}" />
+        <meta property="og:title" content="{{ include.titre | escape }}" />
+        <meta property="og:description" content="{{ description_partage | escape }}" />
+        <meta property="og:url" content="{{ site.url }}{{ page.url }}{% unless page.url contains '.html' %}.html{% endunless %}" />
+        <meta property="og:image" content="{{ image_partage | uri_escape | prepend: site.url }}" />
+        <meta name="twitter:card" content="summary_large_image" />
+    </head>
+    <body>
+        <p>{{ include.resume }}</p>
+        <p><a href="{{ include.cible }}">{{ include.lien_texte }}</a></p>
+    </body>
+</html>
