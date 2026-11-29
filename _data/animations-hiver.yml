@@ -15,6 +15,8 @@
 #   affiche     : image de l'affiche, à déposer dans /assets/animations-hiver/
 #                 (facultatif, ex. /assets/animations-hiver/galette.webp)
 #   inscription : lien d'inscription, HelloAsso ou autre (facultatif)
+#   sans_inscription : true si l'animation est ouverte sans inscription
+#                 (affiche « Sans inscription » au lieu d'attendre un lien)
 #   annulee     : true si l'animation est annulée (facultatif)
 
 saison: Hiver 2026-2027

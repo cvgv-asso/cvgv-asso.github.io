@@ -48,6 +48,9 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                             <p class="regate-infos">
                                 <span class="text-muted"><i class="fa-regular fa-calendar"></i> {{ date_longue }} à {{ animation.heure }}</span>
                                 <span class="text-muted"><i class="fa-solid fa-location-dot"></i> {{ animation.lieu }}</span>
+                                {% if animation.sans_inscription %}
+                                    <span class="regate-type animation-libre"><i class="fa-solid fa-door-open"></i> Sans inscription</span>
+                                {% endif %}
                                 {% if animation.annulee %}
                                     <span class="badge-annulee"><i class="fa-solid fa-ban"></i> Annulée</span>
                                 {% else %}
@@ -78,9 +81,22 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                                             </a>
                                         {% endif %}
                                     </div>
-                                {% else %}
+                                {% endif %}
+                                {% comment %} Ce qui manque encore : l'affiche, et l'inscription si elle est nécessaire. {% endcomment %}
+                                {% assign inscription_attendue = false %}
+                                {% unless animation.inscription or animation.sans_inscription %}
+                                    {% assign inscription_attendue = true %}
+                                {% endunless %}
+                                {% if inscription_attendue or animation.affiche == nil %}
                                     <p class="animation-a-venir">
-                                        <i class="fa-regular fa-clock"></i> Affiche et inscription bientôt disponibles.
+                                        <i class="fa-regular fa-clock"></i>
+                                        {% if inscription_attendue and animation.affiche == nil %}
+                                            Affiche et inscription bientôt disponibles.
+                                        {% elsif inscription_attendue %}
+                                            Inscription bientôt disponible.
+                                        {% else %}
+                                            Affiche bientôt disponible.
+                                        {% endif %}
                                     </p>
                                 {% endif %}
                             {% endunless %}
