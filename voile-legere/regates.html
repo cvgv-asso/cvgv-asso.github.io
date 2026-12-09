@@ -5,18 +5,34 @@ order: 4
 description: "Régates de voile légère du Club de Voile de Saint-Gilles-Croix-de-Vie : annonces et informations."
 ---
 
+{% comment %}
+    Saison écrite en dur : annee_civile (_data/club.yml) reste sur l'année des
+    tarifs en cours, qui peut être en retard sur le calendrier des régates.
+{% endcomment %}
 <div class="container">
     <section class="page-banner rounded-3 p-3 p-md-4 mb-4">
         <p class="page-banner-kicker mb-1">
-            <i class="fa-solid fa-flag-checkered"></i> Voile légère · Saison {{ site.data.club.annee_civile }}
+            <i class="fa-solid fa-flag-checkered"></i> Voile légère · Saison 2027
         </p>
         <h1 class="h2 mb-0">Régates voile légère</h1>
     </section>
 
-    <div class="alerte-annulation" role="note">
-        <i class="fa-solid fa-ban"></i>
-        <div>
-            <strong>La régate inter-ligue ILCA des 3 et 4 octobre 2026 est annulée.</strong>
-        </div>
-    </div>
+    <h2 class="h3 mb-3">Calendrier</h2>
+    <ol class="regates list-unstyled mb-5">
+        <li class="regate" id="departementale-saint-gilles">
+            <div class="regate-date" aria-hidden="true">
+                <span class="regate-jour">19</span>
+                <span class="regate-mois">juin</span>
+            </div>
+            <div class="regate-contenu">
+                <h3 class="regate-nom">Régate départementale</h3>
+                <p class="regate-infos">
+                    <span class="text-muted"><i class="fa-regular fa-calendar"></i> 19 juin 2027</span>
+                    <span class="text-muted"><i class="fa-solid fa-location-dot"></i> Saint-Gilles-Croix-de-Vie</span>
+                    <span class="regate-type regate-type-championnat">Départementale</span>
+                </p>
+                <p class="text-muted mb-0">Plus d'informations à venir.</p>
+            </div>
+        </li>
+    </ol>
 </div>
