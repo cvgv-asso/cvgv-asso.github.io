@@ -19,7 +19,16 @@
 #   annulee   : true si la régate est annulée (facultatif)
 #   motif     : raison de l'annulation, affichée avec le badge (facultatif)
 
-# Saison et liens d'inscription : voir _data/club.yml.
+# Saison affichée : année de la première régate (debut).
+# Liens d'inscription : voir _data/club.yml.
+
+# Boutons d'inscription de la page : false les désactive et annonce que les
+# inscriptions de la saison seront bientôt disponibles. Passer à true une fois
+# les liens HelloAsso de la nouvelle saison renseignés dans _data/club.yml.
+inscriptions_ouvertes: false
+
+# Note affichée au-dessus du calendrier (facultatif, laisser vide pour la masquer).
+note: Les autres manches du championnat habitable de Vendée seront ajoutées dès la publication de leur calendrier par le comité organisateur.
 
 documents_entrainement: &documents_entrainement
     - titre: Avis de course
@@ -32,105 +41,75 @@ documents_entrainement: &documents_entrainement
 regates:
     - id: entrainement-j1
       nom: Régate d'entraînement - J1
-      debut: 2026-03-14
-      fin: 2026-03-15
-      dates: 14 et/ou 15 mars 2026
+      debut: 2027-03-20
+      fin: 2027-03-21
+      dates: 20 et/ou 21 mars 2027
       lieu: Saint-Gilles-Croix-de-Vie
       type: entrainement
-      documents: *documents_entrainement
 
     - id: entrainement-j2
       nom: Régate d'entraînement - J2
-      debut: 2026-03-28
-      fin: 2026-03-29
-      dates: 28 et/ou 29 mars 2026
+      debut: 2027-04-03
+      fin: 2027-04-04
+      dates: 3 et/ou 4 avril 2027
       lieu: Saint-Gilles-Croix-de-Vie
       type: entrainement
-      documents: *documents_entrainement
 
     - id: entrainement-j3
       nom: Régate d'entraînement - J3
-      debut: 2026-04-18
-      fin: 2026-04-19
-      dates: 18 et/ou 19 avril 2026
+      debut: 2027-04-17
+      fin: 2027-04-18
+      dates: 17 et/ou 18 avril 2027
       lieu: Saint-Gilles-Croix-de-Vie
       type: entrainement
-      documents: *documents_entrainement
 
-    - id: vendeenne-de-bourgenay
-      nom: La Vendéenne de Bourgenay - 1ère manche du championnat habitable de Vendée
-      debut: 2026-04-12
-      dates: 12 avril 2026
-      lieu: Bourgenay (Talmont-Saint-Hilaire)
-      type: championnat
-      page: https://cdv85.fr/cvh/
-
-    - id: srin
-      nom: S.R.I.N - 2ème manche du championnat habitable de Vendée
-      debut: 2026-04-26
-      dates: 26 avril 2026
-      lieu: Noirmoutier
-      type: championnat
-      page: https://cdv85.fr/cvh/
-
-    - nom: La Solocrucienne
-      debut: 2026-05-30
-      dates: 30 mai 2026
+    - id: solocrucienne
+      nom: La Solocrucienne
+      debut: 2027-05-29
+      dates: 29 mai 2027
       lieu: Saint-Gilles-Croix-de-Vie
       type: evenement
-      page: /habitable/regates/solocrucienne.html
+      # page: /habitable/regates/solocrucienne.html  (à réactiver avec le contenu 2027)
 
-    - nom: 18ème Trophée Femmes à la Barre
-      debut: 2026-06-06
-      fin: 2026-06-07
-      dates: 6 et 7 juin 2026
+    - id: femmes-a-la-barre
+      nom: 19ème Trophée Femmes à la Barre
+      debut: 2027-06-05
+      fin: 2027-06-06
+      dates: 5 et 6 juin 2027
       lieu: Saint-Gilles-Croix-de-Vie
       type: evenement
-      page: /habitable/regates/femmes-a-la-barre.html
-      annulee: true
-
-    - id: snsablais-tpo3
-      nom: SNSablais (T.P.O 3) - 3ème manche du championnat habitable de Vendée
-      debut: 2026-06-14
-      dates: 14 juin 2026
-      lieu: Les Sables-d'Olonne
-      type: championnat
-      page: https://cdv85.fr/cvh/
+      # page: /habitable/regates/femmes-a-la-barre.html  (à réactiver avec le contenu 2027)
 
     - id: ccpv
       nom: Course Croisière des Ports Vendéens (CCPV)
-      debut: 2026-06-26
-      fin: 2026-07-01
-      dates: 26 juin au 1er juillet 2026
+      debut: 2027-06-26
+      fin: 2027-06-29
+      dates: 26 au 29 juin 2027
       lieu: Ports vendéens
       type: evenement
       page: https://portsvendeens.fr/
 
-    - id: homard-cup
-      nom: Homard Cup - 4ème manche du championnat habitable de Vendée
-      debut: 2026-07-19
-      dates: 19 juillet 2026
-      lieu: L'Île-d'Yeu
-      type: championnat
-      page: https://cdv85.fr/cvh/
-
-    - nom: Trophée Jongh Nautic
-      debut: 2026-09-19
-      dates: 19 septembre 2026
-      lieu: Saint-Gilles-Croix-de-Vie
-      type: evenement
-      page: /habitable/regates/gillocrucienne.html
-
-    - nom: La Gillocrucienne - 5ème manche du championnat habitable de Vendée
-      debut: 2026-09-20
-      dates: 20 septembre 2026
+    - id: gillocrucienne
+      nom: La Gillocrucienne - Manche du championnat habitable de Vendée
+      debut: 2027-09-18
+      fin: 2027-09-19
+      dates: 18 et/ou 19 septembre 2027
       lieu: Saint-Gilles-Croix-de-Vie
       type: championnat
-      page: /habitable/regates/gillocrucienne.html
+      # page: /habitable/regates/gillocrucienne.html  (à réactiver avec le contenu 2027)
 
-    - nom: Finale du championnat départemental habitable de Vendée
-      debut: 2026-10-18
-      dates: 18 octobre 2026
+    - id: entrainement-j4
+      nom: Régate d'entraînement - J4
+      debut: 2027-10-02
+      fin: 2027-10-03
+      dates: 2 et/ou 3 octobre 2027
       lieu: Saint-Gilles-Croix-de-Vie
-      type: championnat
-      page: /habitable/regates/finale-championnat-de-vendee-habitable.html
+      type: entrainement
+
+    - id: entrainement-j5
+      nom: Régate d'entraînement - J5
+      debut: 2027-10-23
+      fin: 2027-10-24
+      dates: 23 et/ou 24 octobre 2027
+      lieu: Saint-Gilles-Croix-de-Vie
+      type: entrainement

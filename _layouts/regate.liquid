@@ -11,11 +11,13 @@ layout: default
     L'annulation est saisie dans le calendrier (_data/regates-habitables.yml).
     Plusieurs régates du calendrier peuvent partager cette page (ex. deux jours) :
     la page n'est annulée que si toutes le sont ; sinon on signale celles qui le sont.
+    Une page dont l'édition n'est plus au calendrier (ex. l'édition passée, en
+    attendant la suivante) se déclare annulée dans son en-tête : annulee: true.
 {% endcomment %}
 {% assign regates_page = site.data["regates-habitables"].regates | where: "page", page.url %}
 {% assign regates_annulees = regates_page | where: "annulee", true %}
 {% assign annulee = false %}
-{% if regates_annulees.size > 0 and regates_annulees.size == regates_page.size %}
+{% if page.annulee or regates_annulees.size > 0 and regates_annulees.size == regates_page.size %}
     {% assign annulee = true %}
 {% endif %}
 {% assign debut = page.debut | date: "%Y-%m-%d" %}

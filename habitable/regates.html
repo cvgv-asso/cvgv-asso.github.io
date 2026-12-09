@@ -5,31 +5,52 @@ order: 3
 description: "Calendrier des régates habitables du CVGV et du championnat de Vendée : dates, lieux, avis et instructions de course, inscription."
 ---
 
-{% comment %} Calendrier lu depuis _data/regates-habitables.yml. {% endcomment %}
+{% comment %}
+    Calendrier lu depuis _data/regates-habitables.yml. La saison affichée est
+    l'année de la première régate, indépendante de annee_civile (_data/club.yml).
+{% endcomment %}
 {% assign calendrier = site.data["regates-habitables"] %}
 {% assign regates = calendrier.regates | sort: "debut" %}
 {% assign mois = "janv.,févr.,mars,avr.,mai,juin,juil.,août,sept.,oct.,nov.,déc." | split: "," %}
+{% assign saison = regates.first.debut | date: "%Y" %}
 
 <div class="container">
     <section class="page-banner rounded-3 p-3 p-md-4 mb-4">
         <p class="page-banner-kicker mb-1">
-            <i class="fa-solid fa-sailboat"></i> Saison {{ site.data.club.annee_civile }}
+            <i class="fa-solid fa-sailboat"></i> Saison {{ saison }}
         </p>
         <h1 class="h2 mb-3">Régates habitables</h1>
         <div class="d-flex flex-wrap gap-2">
-            <a class="btn btn-light" href="{{ site.data.club.liens.regates_saison }}">
-                <i class="fa-solid fa-pen-to-square"></i> S'inscrire à la saison
-            </a>
-            <a class="btn btn-outline-light" href="{{ site.data.club.liens.regate_unique }}">
-                S'inscrire à une régate
-            </a>
+            {% if calendrier.inscriptions_ouvertes %}
+                <a class="btn btn-light" href="{{ site.data.club.liens.regates_saison }}">
+                    <i class="fa-solid fa-pen-to-square"></i> S'inscrire à la saison
+                </a>
+                <a class="btn btn-outline-light" href="{{ site.data.club.liens.regate_unique }}">
+                    S'inscrire à une régate
+                </a>
+            {% else %}
+                <span class="btn btn-light disabled" aria-disabled="true">
+                    <i class="fa-solid fa-pen-to-square"></i> S'inscrire à la saison
+                </span>
+                <span class="btn btn-outline-light disabled" aria-disabled="true">
+                    S'inscrire à une régate
+                </span>
+            {% endif %}
         </div>
         <p class="small mt-2 mb-0">
+            {% unless calendrier.inscriptions_ouvertes %}
+                <strong>Les inscriptions {{ saison }} seront bientôt disponibles.</strong>
+            {% endunless %}
             L'inscription à la saison complète est réservée aux membres du CVGV.
         </p>
     </section>
 
     <h2 class="h3 mb-3">Calendrier</h2>
+    {% if calendrier.note %}
+        <p class="regate-note">
+            <i class="fa-solid fa-circle-info"></i> {{ calendrier.note }}
+        </p>
+    {% endif %}
     <ol class="regates list-unstyled mb-5">
         {% for regate in regates %}
             {% assign debut = regate.debut | date: "%Y-%m-%d" %}
