@@ -90,7 +90,7 @@ regates:
       page: https://portsvendeens.fr/
 
     - id: gillocrucienne
-      nom: La Gillocrucienne - Manche du championnat habitable de Vendée
+      nom: La Gillocrucienne (J4) - Manche du championnat habitable de Vendée
       debut: 2027-09-18
       fin: 2027-09-19
       dates: 18 et/ou 19 septembre 2027
@@ -98,16 +98,16 @@ regates:
       type: championnat
       # page: /habitable/regates/gillocrucienne.html  (à réactiver avec le contenu 2027)
 
-    - id: entrainement-j4
-      nom: Régate d'entraînement - J4
+    - id: entrainement-j5
+      nom: Régate d'entraînement - J5
       debut: 2027-10-02
       fin: 2027-10-03
       dates: 2 et/ou 3 octobre 2027
       lieu: Saint-Gilles-Croix-de-Vie
       type: entrainement
 
-    - id: entrainement-j5
-      nom: Régate d'entraînement - J5
+    - id: entrainement-j6
+      nom: Régate d'entraînement - J6
       debut: 2027-10-23
       fin: 2027-10-24
       dates: 23 et/ou 24 octobre 2027
