@@ -23,7 +23,12 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
         </p>
     </section>
 
-    <ol class="regates animations list-unstyled mb-5">
+    {% comment %}
+        Une carte par animation, lue de haut en bas : quand, quoi, où, pour qui,
+        le détail, puis les actions en pied de carte. L'affiche est à droite sur
+        grand écran ; sur mobile, seul le bouton « Voir l'affiche » reste.
+    {% endcomment %}
+    <ol class="animations list-unstyled mb-5">
         {% for animation in animations %}
             {% assign date = animation.date | date: "%Y-%m-%d" %}
             {% assign index_mois = animation.date | date: "%-m" | minus: 1 %}
@@ -35,105 +40,113 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                 {% capture lien_partage %}/animations-hiver.html#{{ animation.id }}{% endcapture %}
             {% endif %}
             <li
-                class="regate animation{% if animation.annulee %} regate-annulee{% endif %}"
+                class="animation{% if animation.annulee %} regate-annulee{% endif %}"
                 id="{{ animation.id }}"
                 data-debut="{{ date }}"
                 data-fin="{{ date }}"
                 {% if animation.annulee %}data-annulee="true"{% endif %}
             >
-                <div class="regate-date" aria-hidden="true">
-                    <span class="regate-jour">{{ animation.date | date: "%-d" }}</span>
-                    <span class="regate-mois">{{ mois[index_mois] }}</span>
-                </div>
-                <div class="regate-contenu">
-                    <div class="animation-corps">
-                        <div class="animation-texte">
-                            <div class="titre-partage">
-                                <h2 class="regate-nom">{{ animation.nom }}</h2>
-                                {% include bouton-partage.html lien=lien_partage nom=animation.nom %}
-                            </div>
-                            <p class="regate-infos">
-                                <span class="text-muted"><i class="fa-regular fa-calendar"></i> {% include quand-animation.html animation=animation %}</span>
-                                <span class="text-muted"><i class="fa-solid fa-location-dot"></i> {{ animation.lieu }}</span>
-                                {% if animation.ouvert_a_tous %}
-                                    <span class="regate-type animation-ouverte"><i class="fa-solid fa-users"></i> Ouvert à tout le monde</span>
-                                {% endif %}
-                                {% if animation.sans_inscription %}
-                                    <span class="regate-type animation-libre"><i class="fa-solid fa-door-open"></i> Sans inscription</span>
-                                {% endif %}
-                                {% if animation.annulee %}
-                                    <span class="badge-annulee"><i class="fa-solid fa-ban"></i> Annulée</span>
-                                {% else %}
-                                    <span class="regate-statut"></span>
-                                {% endif %}
-                            </p>
-                            {% if animation.description %}
-                                <p class="animation-description">{{ animation.description }}</p>
-                            {% endif %}
-                            {% unless animation.annulee %}
-                                <div class="regate-liens">
-                                        {% if animation.inscription %}
-                                            <a class="btn btn-sm btn-boutique animation-inscription" href="{{ animation.inscription }}">
-                                                <i class="fa-solid fa-pen-to-square"></i> S'inscrire<span class="visually-hidden"> : {{ animation.nom }}</span>
-                                            </a>
-                                        {% endif %}
-                                        {% if animation.affiche %}
-                                            <a
-                                                class="btn btn-sm btn-doc"
-                                                href="{{ animation.affiche }}"
-                                                data-bs-toggle="modal"
-                                                data-bs-target="#affiche-apercu"
-                                                data-affiche="{{ animation.affiche }}"
-                                                data-titre="{{ animation.nom }}"
-                                            >
-                                                <i class="fa-regular fa-image"></i> Voir l'affiche<span class="visually-hidden"> : {{ animation.nom }}</span>
-                                            </a>
-                                        {% endif %}
-                                        {% comment %} Dans l'agenda : de l'heure annoncée à 2 h plus tard (pas d'heure de fin connue). {% endcomment %}
-                                        {% assign heure_parties = animation.heure | split: "h" %}
-                                        {% assign h_debut = heure_parties[0] | plus: 0 %}
-                                        {% assign m_debut = heure_parties[1] | default: "0" | plus: 0 %}
-                                        {% assign h_fin = h_debut | plus: 2 %}
-                                        {% capture agenda_debut %}{{ animation.date | date: "%Y%m%d" }}T{% if h_debut < 10 %}0{% endif %}{{ h_debut }}{% if m_debut < 10 %}0{% endif %}{{ m_debut }}00{% endcapture %}
-                                        {% capture agenda_fin %}{{ animation.date | date: "%Y%m%d" }}T{% if h_fin < 10 %}0{% endif %}{{ h_fin }}{% if m_debut < 10 %}0{% endif %}{{ m_debut }}00{% endcapture %}
-                                        {% capture agenda_lieu %}{{ animation.lieu }}, Saint-Gilles-Croix-de-Vie{% endcapture %}
-                                        {% include bouton-agenda.html id=animation.id titre=animation.nom debut=agenda_debut fin=agenda_fin lieu=agenda_lieu description=animation.description lien=lien_partage %}
-                                </div>
-                                {% comment %} Ce qui manque encore : l'affiche, et l'inscription si elle est nécessaire. {% endcomment %}
-                                {% assign inscription_attendue = false %}
-                                {% unless animation.inscription or animation.sans_inscription %}
-                                    {% assign inscription_attendue = true %}
-                                {% endunless %}
-                                {% if inscription_attendue or animation.affiche == nil %}
-                                    <p class="animation-a-venir">
-                                        <i class="fa-regular fa-clock"></i>
-                                        {% if inscription_attendue and animation.affiche == nil %}
-                                            Affiche et inscription bientôt disponibles.
-                                        {% elsif inscription_attendue %}
-                                            Inscription bientôt disponible.
-                                        {% else %}
-                                            Affiche bientôt disponible.
-                                        {% endif %}
-                                    </p>
-                                {% endif %}
-                            {% endunless %}
-                        </div>
-                        {% if animation.affiche %}
-                            <a
-                                class="animation-affiche"
-                                href="{{ animation.affiche }}"
-                                data-bs-toggle="modal"
-                                data-bs-target="#affiche-apercu"
-                                data-affiche="{{ animation.affiche }}"
-                                data-titre="{{ animation.nom }}"
-                                tabindex="-1"
-                                aria-hidden="true"
-                            >
-                                <img src="{{ animation.affiche }}" alt="" loading="lazy" />
-                            </a>
-                        {% endif %}
+                <article class="animation-carte" aria-labelledby="{{ animation.id }}-titre">
+                    <div class="animation-date" aria-hidden="true">
+                        <span class="animation-jour">{{ animation.date | date: "%-d" }}</span>
+                        <span class="animation-mois">{{ mois[index_mois] }}</span>
                     </div>
-                </div>
+
+                    <header class="animation-entete">
+                        <p class="animation-quand">
+                            <span>{% include quand-animation.html animation=animation %}</span>
+                            {% if animation.annulee %}
+                                <span class="badge-annulee"><i class="fa-solid fa-ban"></i> Annulée</span>
+                            {% else %}
+                                <span class="regate-statut"></span>
+                            {% endif %}
+                        </p>
+                        <h2 class="animation-nom" id="{{ animation.id }}-titre">{{ animation.nom }}</h2>
+                        <p class="animation-lieu">
+                            <span><i class="fa-solid fa-location-dot"></i> {{ animation.lieu }}</span>
+                            {% if animation.ouvert_a_tous %}
+                                <span class="animation-badge animation-ouverte"><i class="fa-solid fa-users"></i> Ouvert à tout le monde</span>
+                            {% endif %}
+                            {% if animation.sans_inscription %}
+                                <span class="animation-badge animation-libre"><i class="fa-solid fa-door-open"></i> Sans inscription</span>
+                            {% endif %}
+                        </p>
+                    </header>
+
+                    <div class="animation-detail">
+                        {% if animation.description %}
+                            <p class="animation-description">{{ animation.description }}</p>
+                        {% endif %}
+                        {% unless animation.annulee %}
+                            {% comment %} Ce qui manque encore : l'affiche, et l'inscription si elle est nécessaire. {% endcomment %}
+                            {% assign inscription_attendue = false %}
+                            {% unless animation.inscription or animation.sans_inscription %}
+                                {% assign inscription_attendue = true %}
+                            {% endunless %}
+                            {% if inscription_attendue or animation.affiche == nil %}
+                                <p class="animation-a-venir">
+                                    <i class="fa-regular fa-clock"></i>
+                                    {% if inscription_attendue and animation.affiche == nil %}
+                                        Affiche et inscription bientôt disponibles.
+                                    {% elsif inscription_attendue %}
+                                        Inscription bientôt disponible.
+                                    {% else %}
+                                        Affiche bientôt disponible.
+                                    {% endif %}
+                                </p>
+                            {% endif %}
+                        {% endunless %}
+                    </div>
+
+                    <footer class="animation-actions">
+                        {% unless animation.annulee %}
+                            {% if animation.inscription %}
+                                <a class="btn btn-sm btn-boutique animation-inscription" href="{{ animation.inscription }}">
+                                    <i class="fa-solid fa-pen-to-square"></i> S'inscrire<span class="visually-hidden"> : {{ animation.nom }}</span>
+                                </a>
+                            {% endif %}
+                            {% if animation.affiche %}
+                                <a
+                                    class="btn btn-sm btn-doc"
+                                    href="{{ animation.affiche }}"
+                                    data-bs-toggle="modal"
+                                    data-bs-target="#affiche-apercu"
+                                    data-affiche="{{ animation.affiche }}"
+                                    data-titre="{{ animation.nom }}"
+                                >
+                                    <i class="fa-regular fa-image"></i> Voir l'affiche<span class="visually-hidden"> : {{ animation.nom }}</span>
+                                </a>
+                            {% endif %}
+                            {% comment %} Dans l'agenda : de l'heure annoncée à 2 h plus tard (pas d'heure de fin connue). {% endcomment %}
+                            {% assign heure_parties = animation.heure | split: "h" %}
+                            {% assign h_debut = heure_parties[0] | plus: 0 %}
+                            {% assign m_debut = heure_parties[1] | default: "0" | plus: 0 %}
+                            {% assign h_fin = h_debut | plus: 2 %}
+                            {% capture agenda_debut %}{{ animation.date | date: "%Y%m%d" }}T{% if h_debut < 10 %}0{% endif %}{{ h_debut }}{% if m_debut < 10 %}0{% endif %}{{ m_debut }}00{% endcapture %}
+                            {% capture agenda_fin %}{{ animation.date | date: "%Y%m%d" }}T{% if h_fin < 10 %}0{% endif %}{{ h_fin }}{% if m_debut < 10 %}0{% endif %}{{ m_debut }}00{% endcapture %}
+                            {% capture agenda_lieu %}{{ animation.lieu }}, Saint-Gilles-Croix-de-Vie{% endcapture %}
+                            {% include bouton-agenda.html id=animation.id titre=animation.nom debut=agenda_debut fin=agenda_fin lieu=agenda_lieu description=animation.description lien=lien_partage %}
+                        {% endunless %}
+                        <span class="animation-partage">
+                            {% include bouton-partage.html lien=lien_partage nom=animation.nom %}
+                        </span>
+                    </footer>
+
+                    {% if animation.affiche %}
+                        <a
+                            class="animation-affiche"
+                            href="{{ animation.affiche }}"
+                            data-bs-toggle="modal"
+                            data-bs-target="#affiche-apercu"
+                            data-affiche="{{ animation.affiche }}"
+                            data-titre="{{ animation.nom }}"
+                            tabindex="-1"
+                            aria-hidden="true"
+                        >
+                            <img src="{{ animation.affiche }}" alt="" loading="lazy" />
+                        </a>
+                    {% endif %}
+                </article>
             </li>
         {% endfor %}
     </ol>

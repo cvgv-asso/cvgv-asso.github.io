@@ -1807,22 +1807,10 @@ main:focus {
     color: #fff;
 }
 
-/* Animations d'hiver : frise des régates, avec l'affiche à droite du texte */
-
-.regate {
-    /* L'ancre d'une régate ou d'une animation ne passe pas sous le menu fixe */
+/* Régates et animations : l'ancre ne passe pas sous le menu fixe */
+.regate,
+.animation {
     scroll-margin-top: 5rem;
-}
-
-.animation-corps {
-    display: flex;
-    align-items: flex-start;
-    gap: 1rem;
-}
-
-.animation-texte {
-    flex: 1;
-    min-width: 0;
 }
 
 /* Titre d'un évènement suivi du bouton « Copier le lien » (animations, régates) */
@@ -1865,34 +1853,217 @@ main:focus {
     color: #1d6b35;
 }
 
+/* Animations d'hiver : une carte par animation, lue de haut en bas
+   (quand, quoi, où, détail, actions), l'affiche à droite sur grand écran. */
+
+.animations {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.animation-carte {
+    display: grid;
+    grid-template-columns: 3.25rem 1fr;
+    grid-template-areas:
+        "date    entete"
+        "detail  detail"
+        "actions actions";
+    gap: 0 1rem;
+    padding: 1.25rem;
+    border: 1px solid #dbe5ef;
+    border-left: 4px solid #dbe5ef;
+    border-radius: 0.75rem;
+    background-color: #fff;
+    box-shadow: 0 1px 3px rgba(2, 78, 130, 0.06);
+}
+
+.animation-date {
+    grid-area: date;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 3.25rem;
+    border-radius: 0.5rem;
+    background-color: #e7f0f8;
+    color: var(--cvgv-blue);
+    line-height: 1.1;
+}
+
+.animation-jour {
+    font-size: 1.35rem;
+    font-weight: bold;
+}
+
+.animation-mois {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+}
+
+.animation-entete {
+    grid-area: entete;
+    min-width: 0;
+}
+
+.animation-quand {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.25rem 0.6rem;
+    margin-bottom: 0.2rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: #5f6b76;
+}
+
+.animation-nom {
+    margin-bottom: 0.4rem;
+    font-size: 1.25rem;
+    font-weight: bold;
+    line-height: 1.25;
+    color: var(--cvgv-blue);
+}
+
+.animation-lieu {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem 0.75rem;
+    margin-bottom: 0;
+    font-size: 0.95rem;
+    color: #36424d;
+}
+
+.animation-badge {
+    padding: 0.1rem 0.6rem;
+    border-radius: 50rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+}
+
+.animation-detail {
+    grid-area: detail;
+    margin-top: 1rem;
+}
+
 .animation-description {
-    margin-bottom: 0.5rem;
+    max-width: 65ch;
+    margin-bottom: 0;
+    line-height: 1.65;
+    color: #36424d;
 }
 
 .animation-a-venir {
-    margin-bottom: 0;
+    margin: 0.75rem 0 0;
     font-size: 0.9rem;
     font-style: italic;
     color: #5f6b76;
 }
 
-.animation-affiche {
-    flex: 0 0 72px;
-    border-radius: 0.35rem;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(2, 78, 130, 0.2);
+.animation-actions {
+    grid-area: actions;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    margin-top: 1.1rem;
+    padding-top: 1rem;
+    border-top: 1px solid #e7eef5;
 }
 
-.animation-affiche img {
-    display: block;
-    width: 100%;
-    height: auto;
+/* « Copier le lien » à l'écart des actions principales */
+.animation-partage {
+    margin-left: auto;
+}
+
+/* Sur mobile, toute la largeur va au texte : l'affiche reste accessible par son bouton */
+.animation-affiche {
+    display: none;
 }
 
 @media (min-width: 768px) {
-    .animation-affiche {
-        flex-basis: 120px;
+    .animation-carte {
+        grid-template-columns: 4rem 1fr 8.5rem;
+        grid-template-areas:
+            "date    entete  affiche"
+            ".       detail  affiche"
+            ".       actions actions";
+        gap: 0 1.5rem;
+        padding: 1.5rem 1.75rem;
     }
+
+    .animation-date {
+        height: 4rem;
+    }
+
+    .animation-jour {
+        font-size: 1.6rem;
+    }
+
+    .animation-nom {
+        font-size: 1.4rem;
+    }
+
+    .animation-affiche {
+        grid-area: affiche;
+        display: block;
+        align-self: start;
+        border-radius: 0.35rem;
+        overflow: hidden;
+        box-shadow: 0 2px 8px rgba(2, 78, 130, 0.2);
+    }
+
+    .animation-affiche img {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+}
+
+/* Prochaine animation (ou celle du jour) : mise en avant */
+.regate-prochaine .animation-carte,
+.regate-en-cours .animation-carte {
+    border-left-color: var(--cvgv-red);
+    box-shadow: 0 4px 16px rgba(2, 78, 130, 0.12);
+}
+
+.regate-prochaine .animation-date,
+.regate-en-cours .animation-date {
+    background-color: var(--cvgv-blue);
+    color: #fff;
+}
+
+/* Animation passée ou annulée : réduite à son titre, atténuée */
+.regate-passee .animation-carte,
+.regate-annulee .animation-carte {
+    background-color: #f7f9fb;
+    box-shadow: none;
+}
+
+.regate-passee .animation-detail,
+.regate-passee .animation-affiche,
+.regate-passee .animation-actions {
+    display: none;
+}
+
+.regate-passee .animation-date,
+.regate-annulee .animation-date {
+    background-color: #eceff1;
+    color: #4a5560;
+}
+
+.regate-passee .animation-nom,
+.regate-annulee .animation-nom {
+    margin-bottom: 0;
+    font-size: 1.1rem;
+    color: #4a5560;
+}
+
+.regate-passee .animation-lieu {
+    display: none;
 }
 
 .animation-libre {
