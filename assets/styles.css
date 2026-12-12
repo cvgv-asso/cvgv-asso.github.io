@@ -1195,6 +1195,44 @@ main:focus {
     object-position: bottom;
 }
 
+/* Page First Class 8 */
+.first-class-8-bandeau {
+    width: 100%;
+    height: auto;
+}
+
+.first-class-8-photo {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.first-class-8-photo-portrait {
+    aspect-ratio: 4 / 5;
+}
+
+/* Garde les coques et les équipages, rogne le haut des voiles */
+.first-class-8-photo-bas {
+    object-position: bottom;
+}
+
+.first-class-8-fiche {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.4rem 1.5rem;
+}
+
+.first-class-8-fiche dt {
+    font-weight: normal;
+    color: #5f6b76;
+}
+
+.first-class-8-fiche dd {
+    margin: 0;
+    font-weight: bold;
+}
+
 /* Boutique */
 
 .article-boutique {

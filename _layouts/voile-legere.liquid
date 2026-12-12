@@ -147,7 +147,8 @@ layout: default
         <ul class="list-unstyled row g-3">
             {% assign activites = site.data.accueil.activites | where: "section", "Voile légère" %}
             {% for activite in activites %}
-                {% if activite.lien != page.url %}
+                {% assign activite_url = activite.lien | remove: ".html" %}
+                {% if activite_url != page.url %}
                     <li class="col-6 col-lg-3">
                         <a class="activite h-100" href="{{ activite.lien }}">
                             <span class="activite-icone"><i class="fa-solid {{ activite.icone }}"></i></span>

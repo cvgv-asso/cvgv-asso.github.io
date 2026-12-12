@@ -1,0 +1,214 @@
+---
+layout: default
+title: First Class 8
+description: "Boisvinet, le First Class 8 du CVGV : sorties à la demi-journée, entraînements et régates de mars à novembre, compris dans l'adhésion, tous niveaux."
+affiche: /assets/habitable/class8/partage.jpg
+---
+
+{% capture embarquer %}mailto:{{ site.data.club.email }}?subject={{ "Embarquer sur Boisvinet (First Class 8)" | uri_escape }}{% endcapture %}
+{% capture chef_de_bord %}mailto:{{ site.data.club.email }}?subject={{ "Devenir chef de bord sur Boisvinet (First Class 8)" | uri_escape }}{% endcapture %}
+
+<div class="container">
+    <section class="page-banner rounded-3 p-3 p-md-4 mb-4">
+        <p class="page-banner-kicker mb-1">
+            <i class="fa-solid fa-sailboat"></i> Habitable · Bateau du club
+        </p>
+        <h1 class="h2 mb-2">Boisvinet, le First Class 8 du club</h1>
+        <p class="voile-accroche mb-3">
+            Un voilier de régate vif et exigeant, à partager entre membres du
+            club&nbsp;: pour une sortie à la demi-journée, pour s'entraîner ou
+            pour régater, que vous débutiez ou que vous ayez déjà le pied
+            marin.
+        </p>
+        <ul class="voile-infos list-unstyled mb-3">
+            <li><i class="fa-regular fa-calendar"></i> De mars à novembre</li>
+            <li><i class="fa-regular fa-clock"></i> En soirée et le week-end</li>
+            <li><i class="fa-solid fa-users"></i> Adhérents du club, tous niveaux</li>
+        </ul>
+        <div class="d-flex flex-wrap gap-2">
+            <a class="btn btn-light" href="{{ embarquer }}">
+                <i class="fa-regular fa-envelope"></i> Embarquer à bord
+            </a>
+            <a class="btn btn-outline-light" href="{{ chef_de_bord }}">
+                Devenir chef de bord
+            </a>
+        </div>
+    </section>
+
+    <figure class="mb-5">
+        <img
+            class="first-class-8-bandeau rounded-3 shadow-sm"
+            src="/assets/habitable/class8/bandeau.webp"
+            alt="L'équipage d'un First Class 8 au rappel, en pleine navigation"
+            width="2000"
+            height="695"
+        />
+    </figure>
+
+    <section class="mb-5" aria-labelledby="navigations-titre">
+        <h2 class="accueil-section-titre" id="navigations-titre">Trois façons d'embarquer</h2>
+        <ul class="list-unstyled row g-3">
+            <li class="col-md-4">
+                <div class="carte-info h-100">
+                    <h3 class="carte-info-titre"><i class="fa-solid fa-sun"></i> Sorties à la demi-journée</h3>
+                    <p class="mb-0">
+                        Pour découvrir le bateau, prendre la barre ou régler
+                        les voiles, le temps d'une soirée ou d'une
+                        demi-journée en mer.
+                    </p>
+                </div>
+            </li>
+            <li class="col-md-4">
+                <div class="carte-info h-100">
+                    <h3 class="carte-info-titre"><i class="fa-solid fa-arrows-rotate"></i> Entraînements</h3>
+                    <p class="mb-0">
+                        Manœuvres, réglages, envois et affalages de
+                        spinnaker&nbsp;: on répète pour progresser et
+                        naviguer en équipage.
+                    </p>
+                </div>
+            </li>
+            <li class="col-md-4">
+                <div class="carte-info h-100">
+                    <h3 class="carte-info-titre"><i class="fa-solid fa-flag-checkered"></i> Régates</h3>
+                    <p class="mb-0">
+                        Les années précédentes, Boisvinet était engagé sur
+                        toutes les <a href="/habitable/regates.html">régates du club</a>,
+                        ainsi qu'une ou deux régates à l'île d'Yeu.
+                    </p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <section class="mb-5" aria-labelledby="pratique-titre">
+        <h2 class="accueil-section-titre" id="pratique-titre">En pratique</h2>
+        <div class="row g-3">
+            <div class="col-md">
+                <article class="carte-une h-100">
+                    <h3 class="carte-une-surtitre"><i class="fa-solid fa-euro-sign"></i> Tarif</h3>
+                    <p class="carte-une-titre voile-tarif">Compris dans l'adhésion</p>
+                    <p class="mb-0">
+                        Seule une participation aux frais d'essence est
+                        demandée à bord&nbsp;: <strong>0,50&nbsp;€ par sortie</strong>.
+                    </p>
+                </article>
+            </div>
+            <div class="col-md">
+                <article class="carte-une h-100">
+                    <h3 class="carte-une-surtitre"><i class="fa-solid fa-user-check"></i> Pour qui&nbsp;?</h3>
+                    <p class="mb-0">
+                        Il faut être adhérent du club pour monter à bord.
+                        Tous les niveaux sont les bienvenus, même si quelques
+                        repères en voile sont un plus.
+                    </p>
+                </article>
+            </div>
+            <div class="col-md">
+                <article class="carte-une h-100">
+                    <h3 class="carte-une-surtitre"><i class="fa-regular fa-calendar"></i> Quand&nbsp;?</h3>
+                    <p class="mb-0">
+                        De mars à novembre, en soirée et/ou le week-end, selon
+                        les disponibilités des chefs de bord.
+                    </p>
+                </article>
+            </div>
+            <div class="col-md">
+                <article class="carte-une carte-une-defi h-100">
+                    <h3 class="carte-une-surtitre"><i class="fa-solid fa-plus"></i> Chefs de bord</h3>
+                    <p class="mb-2">
+                        Trois chefs de bord se coordonnent pour proposer un
+                        maximum de sorties. Les candidatures sont ouvertes pour
+                        en accueillir de nouveaux et de nouvelles&nbsp;!
+                    </p>
+                    <a href="{{ chef_de_bord }}">Proposer sa candidature</a>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5" aria-labelledby="bateau-titre">
+        <h2 class="accueil-section-titre" id="bateau-titre">Le bateau</h2>
+        <div class="row g-4 align-items-start">
+            <div class="col-lg-6">
+                <p>
+                    Dessiné par Jean-Marie Finot et Jacques Fauroux pour la
+                    Fédération Française de Voile et construit par Bénéteau à
+                    partir de 1982, le First Class 8 est un monotype&nbsp;:
+                    tous les bateaux sont identiques, et c'est l'équipage qui
+                    fait la différence. Il sert de support aux championnats
+                    de France depuis plus de 25 ans.
+                </p>
+                <p class="mb-0">
+                    Boisvinet est préparé pour la régate et dispose de
+                    plusieurs jeux de voiles, dont une grand-voile neuve en
+                    2026.
+                </p>
+            </div>
+            <div class="col-lg-6">
+                <dl class="carte-info first-class-8-fiche mb-0">
+                    <dt>Longueur</dt><dd>7,85&nbsp;m</dd>
+                    <dt>Largeur</dt><dd>2,50&nbsp;m</dd>
+                    <dt>Tirant d'eau</dt><dd>1,75&nbsp;m</dd>
+                    <dt>Déplacement</dt><dd>1&nbsp;400&nbsp;kg</dd>
+                    <dt>Voilure au près</dt><dd>41&nbsp;m²</dd>
+                    <dt>Spinnaker</dt><dd>55&nbsp;m²</dd>
+                    <dt>Équipage</dt><dd>3 à 5 personnes</dd>
+                </dl>
+            </div>
+        </div>
+    </section>
+
+    <section class="mb-5" aria-labelledby="photos-titre">
+        <h2 class="accueil-section-titre" id="photos-titre">En images</h2>
+        <div class="row g-3">
+            <div class="col-md-6">
+                <img loading="lazy" class="first-class-8-photo rounded-3 shadow-sm" src="/assets/habitable/class8/au-pres.webp" alt="Un First Class 8 au près, avec son équipage, devant le front de mer" width="1600" height="1068" />
+            </div>
+            <div class="col-md-6">
+                <img loading="lazy" class="first-class-8-photo first-class-8-photo-bas rounded-3 shadow-sm" src="/assets/habitable/class8/spis.webp" alt="Deux First Class 8 côte à côte sous spinnaker, à contre-jour sur la mer scintillante" width="1600" height="1600" />
+            </div>
+            <div class="col-md-4">
+                <img loading="lazy" class="first-class-8-photo first-class-8-photo-portrait rounded-3 shadow-sm" src="/assets/habitable/class8/equipage.webp" alt="L'équipage d'un First Class 8 réuni dans le cockpit, vu de l'arrière" width="1600" height="1600" />
+            </div>
+            <div class="col-md-4">
+                <img loading="lazy" class="first-class-8-photo first-class-8-photo-portrait rounded-3 shadow-sm" src="/assets/habitable/class8/face.webp" alt="Un First Class 8 vu de face, génois bordé, l'équipage au travail sur le pont" width="1068" height="1600" />
+            </div>
+            <div class="col-md-4">
+                <img loading="lazy" class="first-class-8-photo first-class-8-photo-portrait rounded-3 shadow-sm" src="/assets/habitable/class8/sous-spi.webp" alt="Un First Class 8 sous spinnaker, l'équipage assis au vent" width="1068" height="1600" />
+            </div>
+        </div>
+        <p class="small text-muted mt-2 mb-0">Photos&nbsp;: Benjamin Mahias</p>
+    </section>
+
+    <section class="carte-info mb-5" aria-labelledby="association-titre">
+        <h2 class="carte-info-titre" id="association-titre">
+            <i class="fa-solid fa-handshake"></i> Membre de l'Association des Propriétaires de First Class 8
+        </h2>
+        <p>
+            Le CVGV est adhérent de l'Association des Propriétaires de First
+            Class 8, qui anime et développe la classe en France.
+        </p>
+        <a class="btn btn-doc" href="https://firstclass8.fr/" rel="external">
+            firstclass8.fr<span class="visually-hidden"> (site externe)</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
+        </a>
+    </section>
+
+    <section class="mb-4" aria-labelledby="autres-titre">
+        <h2 class="accueil-section-titre" id="autres-titre">Les autres activités habitables</h2>
+        <ul class="list-unstyled row g-3">
+            {% assign activites = site.data.accueil.activites | where: "section", "Habitable" %}
+            {% for activite in activites %}
+                {% assign activite_url = activite.lien | remove: ".html" %}
+                {% if activite_url != page.url %}
+                    <li class="col-6 col-lg-3">
+                        <a class="activite h-100" href="{{ activite.lien }}">
+                            <span class="activite-icone"><i class="fa-solid {{ activite.icone }}"></i></span>
+                            <span class="activite-titre">{{ activite.titre }}</span>
+                        </a>
+                    </li>
+                {% endif %}
+            {% endfor %}
+        </ul>
+    </section>
+</div>

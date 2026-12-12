@@ -37,6 +37,11 @@ activites:
       icone: fa-stopwatch
       lien: /habitable/defi-pilours-sablaire.html
 
+    - titre: First Class 8
+      section: Habitable
+      icone: fa-anchor
+      lien: /habitable/first-class-8.html
+
     - titre: Femmes à la barre
       section: Régate
       icone: fa-venus
