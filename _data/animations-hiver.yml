@@ -49,6 +49,7 @@ animations:
     lieu: La Petite Gare
     ouvert_a_tous: true
     sans_inscription: true
+    affiche: /assets/animations-hiver/galette.webp
     description: >-
       Ouvrons l'année ensemble autour de la traditionnelle galette des rois !
       Au programme : la découverte du calendrier 2027, des retrouvailles entre
@@ -62,6 +63,7 @@ animations:
     date: 2027-01-23
     heure: "15h"
     lieu: Salle du club
+    affiche: /assets/animations-hiver/premiers-secours.webp
     description: >-
       Un après-midi pour apprendre les gestes qui sauvent et savoir réagir
       face à un accident. Des réflexes précieux à bord comme au quotidien, à
