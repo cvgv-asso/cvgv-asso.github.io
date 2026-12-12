@@ -1,0 +1,23 @@
+{%- comment -%}
+    Début d'une animation d'hiver au format ISO 8601, heure de Paris comprise
+    (ex. « 2027-01-09T17:00:00+01:00 »), pour les données structurées.
+    Heure d'été (+02:00) du dernier dimanche de mars au dernier dimanche d'octobre.
+    Usage : {% include debut-animation-iso.html animation=animation %}
+{%- endcomment -%}
+{%- assign heure_iso = include.animation.heure | split: "h" -%}
+{%- assign h_iso = heure_iso[0] | plus: 0 -%}
+{%- assign m_iso = heure_iso[1] | default: "0" | plus: 0 -%}
+{%- assign mois_iso = include.animation.date | date: "%-m" | plus: 0 -%}
+{%- assign jour_iso = include.animation.date | date: "%-d" | plus: 0 -%}
+{%- assign semaine_iso = include.animation.date | date: "%w" | plus: 0 -%}
+{%- comment -%} Jour du dernier dimanche passé (ou du jour même) : à partir du 25, c'est le dernier du mois. {%- endcomment -%}
+{%- assign dimanche_iso = jour_iso | minus: semaine_iso -%}
+{%- assign ete_iso = false -%}
+{%- if mois_iso > 3 and mois_iso < 10 -%}
+    {%- assign ete_iso = true -%}
+{%- elsif mois_iso == 3 and dimanche_iso >= 25 -%}
+    {%- assign ete_iso = true -%}
+{%- elsif mois_iso == 10 and dimanche_iso < 25 -%}
+    {%- assign ete_iso = true -%}
+{%- endif -%}
+{{- include.animation.date | date: "%Y-%m-%d" }}T{% if h_iso < 10 %}0{% endif %}{{ h_iso }}:{% if m_iso < 10 %}0{% endif %}{{ m_iso }}:00{% if ete_iso %}+02:00{% else %}+01:00{% endif -%}

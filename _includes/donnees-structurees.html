@@ -64,7 +64,7 @@
             "@type": "Event",
             "name": {{ animation.nom | jsonify }},
             {% if animation.description %}"description": {{ animation.description | jsonify }},{% endif %}
-            "startDate": "{{ animation.date | date: '%Y-%m-%d' }}",
+            "startDate": "{% include debut-animation-iso.html animation=animation %}",
             "eventStatus": "https://schema.org/{% if animation.annulee %}EventCancelled{% else %}EventScheduled{% endif %}",
             "eventAttendanceMode": "https://schema.org/OfflineEventAttendanceMode",
             "location": {
