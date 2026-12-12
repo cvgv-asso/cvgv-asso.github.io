@@ -115,7 +115,7 @@ description: "Calendrier des régates habitables du CVGV et du championnat de Ve
                     {% if regate.annulee and regate.motif %}
                         <p class="regate-motif">{{ regate.motif }}</p>
                     {% endif %}
-                    {% if regate.documents or regate.page or regate.resultats %}
+                    {% if regate.documents or regate.page or regate.resultats or regate.annulee != true %}
                         <div class="regate-liens">
                             {% for document in regate.documents %}
                                 <a class="btn btn-sm btn-doc" href="{{ document.lien }}">
@@ -132,6 +132,19 @@ description: "Calendrier des régates habitables du CVGV et du championnat de Ve
                                     {% if externe %}Site officiel<span class="visually-hidden"> (site externe)</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>{% else %}Page dédiée <i class="fa-solid fa-chevron-right"></i>{% endif %}
                                 </a>
                             {% endif %}
+                            {% unless regate.annulee %}
+                                {% comment %} Dans l'agenda : journées entières, du premier au dernier jour (fin = lendemain du dernier jour). {% endcomment %}
+                                {% assign dernier_jour = regate.fin | default: regate.debut %}
+                                {% capture agenda_debut %}{{ regate.debut | date: "%Y%m%d" }}{% endcapture %}
+                                {% capture agenda_fin %}{{ dernier_jour | date: "%s" | plus: 129600 | date: "%Y%m%d" }}{% endcapture %}
+                                {% case regate.type %}
+                                    {% when "championnat" %}{% assign agenda_type = "Championnat" %}
+                                    {% when "evenement" %}{% assign agenda_type = "Événement" %}
+                                    {% else %}{% assign agenda_type = "Entraînement" %}
+                                {% endcase %}
+                                {% capture agenda_description %}Régate habitable ({{ agenda_type | downcase }}) : {{ regate.dates }}.{% endcapture %}
+                                {% include bouton-agenda.html id=ancre titre=regate.nom debut=agenda_debut fin=agenda_fin lieu=regate.lieu description=agenda_description lien=lien_partage %}
+                            {% endunless %}
                         </div>
                     {% endif %}
                 </div>
@@ -176,3 +189,4 @@ description: "Calendrier des régates habitables du CVGV et du championnat de Ve
 </script>
 
 {% include script-partage.html %}
+{% include script-agenda.html %}

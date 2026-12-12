@@ -89,7 +89,15 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                                                 <i class="fa-regular fa-image"></i> Voir l'affiche<span class="visually-hidden"> : {{ animation.nom }}</span>
                                             </a>
                                         {% endif %}
-                                        {% include bouton-agenda.html animation=animation lien=lien_partage %}
+                                        {% comment %} Dans l'agenda : de l'heure annoncée à 2 h plus tard (pas d'heure de fin connue). {% endcomment %}
+                                        {% assign heure_parties = animation.heure | split: "h" %}
+                                        {% assign h_debut = heure_parties[0] | plus: 0 %}
+                                        {% assign m_debut = heure_parties[1] | default: "0" | plus: 0 %}
+                                        {% assign h_fin = h_debut | plus: 2 %}
+                                        {% capture agenda_debut %}{{ animation.date | date: "%Y%m%d" }}T{% if h_debut < 10 %}0{% endif %}{{ h_debut }}{% if m_debut < 10 %}0{% endif %}{{ m_debut }}00{% endcapture %}
+                                        {% capture agenda_fin %}{{ animation.date | date: "%Y%m%d" }}T{% if h_fin < 10 %}0{% endif %}{{ h_fin }}{% if m_debut < 10 %}0{% endif %}{{ m_debut }}00{% endcapture %}
+                                        {% capture agenda_lieu %}{{ animation.lieu }}, Saint-Gilles-Croix-de-Vie{% endcapture %}
+                                        {% include bouton-agenda.html id=animation.id titre=animation.nom debut=agenda_debut fin=agenda_fin lieu=agenda_lieu description=animation.description lien=lien_partage %}
                                 </div>
                                 {% comment %} Ce qui manque encore : l'affiche, et l'inscription si elle est nécessaire. {% endcomment %}
                                 {% assign inscription_attendue = false %}
@@ -204,90 +212,8 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
             image.alt = titre;
             apercu.querySelector(".affiche-apercu-ouvrir").href = lien.dataset.affiche;
         });
-
-        // « Ajouter à mon agenda » : fichier .ics de l'animation, créé à la demande.
-        function texteIcs(texte) {
-            return texte
-                .replace(/\\/g, "\\\\")
-                .replace(/;/g, "\\;")
-                .replace(/,/g, "\\,")
-                .replace(/\r?\n/g, "\\n");
-        }
-
-        // Lignes de 75 octets au plus (RFC 5545), sans couper un caractère accentué.
-        function plier(ligne) {
-            var encodeur = new TextEncoder();
-            var lignes = [];
-            var courante = "";
-            var octets = 0;
-            Array.from(ligne).forEach(function (car) {
-                var taille = encodeur.encode(car).length;
-                if (octets + taille > 74) {
-                    lignes.push(courante);
-                    courante = " ";
-                    octets = 1;
-                }
-                courante += car;
-                octets += taille;
-            });
-            lignes.push(courante);
-            return lignes.join("\r\n");
-        }
-
-        document.querySelectorAll(".agenda-ics").forEach(function (bouton) {
-            bouton.addEventListener("click", function () {
-                var d = bouton.dataset;
-                var horodatage = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
-                var ics = [
-                    "BEGIN:VCALENDAR",
-                    "VERSION:2.0",
-                    "PRODID:-//CVGV//Animations d'hiver//FR",
-                    "CALSCALE:GREGORIAN",
-                    "METHOD:PUBLISH",
-                    "BEGIN:VTIMEZONE",
-                    "TZID:Europe/Paris",
-                    "BEGIN:DAYLIGHT",
-                    "TZOFFSETFROM:+0100",
-                    "TZOFFSETTO:+0200",
-                    "TZNAME:CEST",
-                    "DTSTART:19700329T020000",
-                    "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
-                    "END:DAYLIGHT",
-                    "BEGIN:STANDARD",
-                    "TZOFFSETFROM:+0200",
-                    "TZOFFSETTO:+0100",
-                    "TZNAME:CET",
-                    "DTSTART:19701025T030000",
-                    "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU",
-                    "END:STANDARD",
-                    "END:VTIMEZONE",
-                    "BEGIN:VEVENT",
-                    "UID:" + d.id + "-" + d.debut + "@cvgv.org",
-                    "DTSTAMP:" + horodatage,
-                    "DTSTART;TZID=Europe/Paris:" + d.debut,
-                    "DTEND;TZID=Europe/Paris:" + d.fin,
-                    "SUMMARY:" + texteIcs(d.titre),
-                    "LOCATION:" + texteIcs(d.lieu),
-                    "DESCRIPTION:" + texteIcs(d.description),
-                    "URL:" + d.lien,
-                    "END:VEVENT",
-                    "END:VCALENDAR",
-                ]
-                    .map(plier)
-                    .join("\r\n") + "\r\n";
-                var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
-                var lien = document.createElement("a");
-                lien.href = url;
-                lien.download = "cvgv-" + d.id + ".ics";
-                document.body.appendChild(lien);
-                lien.click();
-                lien.remove();
-                setTimeout(function () {
-                    URL.revokeObjectURL(url);
-                }, 1000);
-            });
-        });
     })();
 </script>
 
 {% include script-partage.html %}
+{% include script-agenda.html %}

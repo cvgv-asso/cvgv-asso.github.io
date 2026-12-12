@@ -1,33 +1,32 @@
 {%- comment -%}
-    Bouton « Ajouter à mon agenda » d'une animation d'hiver : lien Google Agenda
-    et fichier .ics (Apple Calendrier, Outlook, Thunderbird…), créé dans le
-    navigateur par le script de animations-hiver.html.
-    L'heure de fin n'étant pas connue, l'animation dure 2 h dans l'agenda.
-    Usage : {% include bouton-agenda.html animation=animation lien=lien_partage %}
-{%- endcomment -%}
-{%- assign a = include.animation -%}
-{%- assign heure_parties = a.heure | split: "h" -%}
-{%- assign h_debut = heure_parties[0] | plus: 0 -%}
-{%- assign m_debut = heure_parties[1] | default: "0" | plus: 0 -%}
-{%- assign h_fin = h_debut | plus: 2 -%}
-{%- capture mm -%}{% if m_debut < 10 %}0{% endif %}{{ m_debut }}{%- endcapture -%}
-{%- capture jour -%}{{ a.date | date: "%Y%m%d" }}{%- endcapture -%}
-{%- capture debut -%}{{ jour }}T{% if h_debut < 10 %}0{% endif %}{{ h_debut }}{{ mm }}00{%- endcapture -%}
-{%- capture fin -%}{{ jour }}T{% if h_fin < 10 %}0{% endif %}{{ h_fin }}{{ mm }}00{%- endcapture -%}
-{%- capture lieu -%}{{ a.lieu }}, Saint-Gilles-Croix-de-Vie{%- endcapture -%}
-{%- capture lien -%}{{ site.url }}{{ include.lien }}{%- endcapture -%}
-{%- capture details -%}{% if a.description %}{{ a.description }}
+    Bouton « Ajouter à mon agenda » : lien Google Agenda et fichier .ics
+    (Apple Calendrier, Outlook, Thunderbird…), créé dans le navigateur par
+    _includes/script-agenda.html (à inclure une fois dans la page).
 
-{% endif %}{{ lien }}{%- endcapture -%}
-<div class="dropdown animation-agenda">
+    Paramètres :
+      id          : identifiant de l'évènement (nom du fichier .ics)
+      titre       : nom de l'évènement
+      debut, fin  : AAAAMMJJTHHMMSS (heure de Paris), ou AAAAMMJJ pour des
+                    journées entières ; fin est alors le lendemain du dernier jour
+      lieu        : lieu (facultatif)
+      description : texte (facultatif)
+      lien        : adresse de l'évènement sur le site (ex. /habitable/regates.html#ccpv)
+
+    Le bouton disparaît une fois l'évènement passé (classe regate-passee, voir styles.css).
+{%- endcomment -%}
+{%- capture lien_agenda -%}{{ site.url }}{{ include.lien }}{%- endcapture -%}
+{%- capture details_agenda -%}{% if include.description %}{{ include.description }}
+
+{% endif %}{{ lien_agenda }}{%- endcapture -%}
+<div class="dropdown bouton-agenda">
     <button class="btn btn-sm btn-doc dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
-        <i class="fa-regular fa-calendar-plus"></i> Ajouter à mon agenda<span class="visually-hidden"> : {{ a.nom }}</span>
+        <i class="fa-regular fa-calendar-plus"></i> Ajouter à mon agenda<span class="visually-hidden"> : {{ include.titre }}</span>
     </button>
     <ul class="dropdown-menu">
         <li>
             <a
                 class="dropdown-item"
-                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ a.nom | url_encode }}&amp;dates={{ debut }}/{{ fin }}&amp;ctz=Europe/Paris&amp;location={{ lieu | url_encode }}&amp;details={{ details | url_encode }}"
+                href="https://calendar.google.com/calendar/render?action=TEMPLATE&amp;text={{ include.titre | url_encode }}&amp;dates={{ include.debut }}/{{ include.fin }}&amp;ctz=Europe/Paris{% if include.lieu %}&amp;location={{ include.lieu | url_encode }}{% endif %}&amp;details={{ details_agenda | url_encode }}"
                 target="_blank"
                 rel="noopener"
             ><i class="fa-brands fa-google fa-fw"></i> Google Agenda<span class="visually-hidden"> (nouvel onglet)</span></a>
@@ -36,13 +35,13 @@
             <button
                 class="dropdown-item agenda-ics"
                 type="button"
-                data-id="{{ a.id }}"
-                data-debut="{{ debut }}"
-                data-fin="{{ fin }}"
-                data-titre="{{ a.nom | escape }}"
-                data-lieu="{{ lieu | escape }}"
-                data-description="{{ details | escape }}"
-                data-lien="{{ lien }}"
+                data-id="{{ include.id }}"
+                data-debut="{{ include.debut }}"
+                data-fin="{{ include.fin }}"
+                data-titre="{{ include.titre | escape }}"
+                data-lieu="{{ include.lieu | escape }}"
+                data-description="{{ details_agenda | escape }}"
+                data-lien="{{ lien_agenda }}"
             ><i class="fa-regular fa-calendar fa-fw"></i> Apple, Outlook… (.ics)</button>
         </li>
     </ul>

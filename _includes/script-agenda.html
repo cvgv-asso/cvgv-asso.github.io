@@ -1,0 +1,94 @@
+<script>
+    // « Ajouter à mon agenda » : fichier .ics de l'évènement (voir bouton-agenda.html),
+    // créé à la demande. Début et fin en AAAAMMJJTHHMMSS (heure de Paris) ou en
+    // AAAAMMJJ pour des journées entières.
+    (function () {
+        function texteIcs(texte) {
+            return texte
+                .replace(/\\/g, "\\\\")
+                .replace(/;/g, "\\;")
+                .replace(/,/g, "\\,")
+                .replace(/\r?\n/g, "\\n");
+        }
+
+        // Lignes de 75 octets au plus (RFC 5545), sans couper un caractère accentué.
+        function plier(ligne) {
+            var encodeur = new TextEncoder();
+            var lignes = [];
+            var courante = "";
+            var octets = 0;
+            Array.from(ligne).forEach(function (car) {
+                var taille = encodeur.encode(car).length;
+                if (octets + taille > 74) {
+                    lignes.push(courante);
+                    courante = " ";
+                    octets = 1;
+                }
+                courante += car;
+                octets += taille;
+            });
+            lignes.push(courante);
+            return lignes.join("\r\n");
+        }
+
+        function moment(nom, valeur) {
+            return valeur.length === 8
+                ? nom + ";VALUE=DATE:" + valeur
+                : nom + ";TZID=Europe/Paris:" + valeur;
+        }
+
+        var fuseau = [
+            "BEGIN:VTIMEZONE",
+            "TZID:Europe/Paris",
+            "BEGIN:DAYLIGHT",
+            "TZOFFSETFROM:+0100",
+            "TZOFFSETTO:+0200",
+            "TZNAME:CEST",
+            "DTSTART:19700329T020000",
+            "RRULE:FREQ=YEARLY;BYMONTH=3;BYDAY=-1SU",
+            "END:DAYLIGHT",
+            "BEGIN:STANDARD",
+            "TZOFFSETFROM:+0200",
+            "TZOFFSETTO:+0100",
+            "TZNAME:CET",
+            "DTSTART:19701025T030000",
+            "RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU",
+            "END:STANDARD",
+            "END:VTIMEZONE",
+        ];
+
+        document.querySelectorAll(".agenda-ics").forEach(function (bouton) {
+            bouton.addEventListener("click", function () {
+                var d = bouton.dataset;
+                var horodatage = new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d+/, "");
+                var evenement = [
+                    "BEGIN:VEVENT",
+                    "UID:" + d.id + "-" + d.debut + "@cvgv.org",
+                    "DTSTAMP:" + horodatage,
+                    moment("DTSTART", d.debut),
+                    moment("DTEND", d.fin),
+                    "SUMMARY:" + texteIcs(d.titre),
+                ];
+                if (d.lieu) {
+                    evenement.push("LOCATION:" + texteIcs(d.lieu));
+                }
+                evenement.push("DESCRIPTION:" + texteIcs(d.description), "URL:" + d.lien, "END:VEVENT");
+                var ics =
+                    ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//CVGV//Agenda du club//FR", "CALSCALE:GREGORIAN", "METHOD:PUBLISH"]
+                        .concat(d.debut.length === 8 ? [] : fuseau, evenement, ["END:VCALENDAR"])
+                        .map(plier)
+                        .join("\r\n") + "\r\n";
+                var url = URL.createObjectURL(new Blob([ics], { type: "text/calendar;charset=utf-8" }));
+                var lien = document.createElement("a");
+                lien.href = url;
+                lien.download = "cvgv-" + d.id + ".ics";
+                document.body.appendChild(lien);
+                lien.click();
+                lien.remove();
+                setTimeout(function () {
+                    URL.revokeObjectURL(url);
+                }, 1000);
+            });
+        });
+    })();
+</script>
