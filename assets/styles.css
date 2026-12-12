@@ -591,6 +591,11 @@ main:focus {
     color: #4a5560;
 }
 
+/* Animation passée : plus besoin de l'ajouter à son agenda */
+.regate-passee .animation-agenda {
+    display: none;
+}
+
 /* Sur mobile, les régates terminées restent compactes pour atteindre vite la prochaine */
 @media (max-width: 767.98px) {
     .regate-passee .regate-liens {
