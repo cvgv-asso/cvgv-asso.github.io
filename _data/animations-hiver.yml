@@ -75,6 +75,7 @@ animations:
     date: 2027-02-06
     heure: "15h"
     lieu: Salle du club
+    affiche: /assets/animations-hiver/quizz.webp
     description: >-
       Bon départ ! Formez vos équipages et affrontez-vous sur les Règles de
       Course à la Voile. Priorités, passages de marques, pénalités : de la
