@@ -1,0 +1,23 @@
+{%- comment -%}
+    Carte d'un membre du comité directeur (voir _data/comite.yml).
+    Usage : {% include carte-membre.html membre=membre %}
+{%- endcomment -%}
+<figure class="membre mb-0">
+    <img
+        class="membre-photo"
+        src="{{ include.membre.photo | default: '/assets/association/comite/silhouette.svg' }}"
+        alt=""
+        loading="lazy"
+        width="200"
+        height="200"
+    />
+    <figcaption>
+        <span class="membre-nom">{{ include.membre.nom }}</span>
+        {% if include.membre.fonction %}
+            <span class="membre-fonction">{{ include.membre.fonction }}</span>
+        {% endif %}
+        {% if include.membre.mission %}
+            <span class="membre-mission">{{ include.membre.mission }}</span>
+        {% endif %}
+    </figcaption>
+</figure>

@@ -1,0 +1,37 @@
+# Comité directeur du club, affiché sur /association.html.
+#
+# À mettre à jour après chaque assemblée générale.
+#
+# Pour chaque membre :
+#   nom      : prénom et nom
+#   fonction : rôle au bureau (Président, Présidente, Secrétaire, Trésorière…),
+#              uniquement pour les membres du bureau
+#   mission  : ce dont la personne s'occupe au club (facultatif,
+#              ex. « Section habitable », « Animations d'hiver »)
+#   photo    : portrait carré, à déposer dans /assets/association/comite/
+#              (facultatif, ex. /assets/association/comite/prenom-nom.webp ;
+#              sans photo, une silhouette est affichée)
+
+# Année du mandat affichée au-dessus du comité.
+mandat: "2026-2027"
+
+# Le bureau, dans l'ordre d'affichage.
+bureau:
+    - nom: Prénom Nom
+      fonction: Président
+    - nom: Prénom Nom
+      fonction: Secrétaire
+    - nom: Prénom Nom
+      fonction: Trésorier
+
+# Les autres membres du comité directeur.
+membres:
+    - nom: Prénom Nom
+    - nom: Prénom Nom
+    - nom: Prénom Nom
+    - nom: Prénom Nom
+    - nom: Prénom Nom
+    - nom: Prénom Nom
+    - nom: Prénom Nom
+    - nom: Prénom Nom
+    - nom: Prénom Nom
