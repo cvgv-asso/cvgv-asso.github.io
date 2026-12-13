@@ -2,6 +2,9 @@ toc:
     - title: Accueil
       url: /
 
+    - title: L'association
+      url: /association.html
+
     - title: Voile Légère
       url: /voile-legere
       children:
@@ -27,6 +30,3 @@ toc:
             url: /habitable/first-class-8.html
           - title: Régates
             url: /habitable/regates.html
-
-    - title: L'association
-      url: /association.html
