@@ -83,10 +83,14 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                             {% unless animation.inscription or animation.sans_inscription %}
                                 {% assign inscription_attendue = true %}
                             {% endunless %}
-                            {% if inscription_attendue or animation.affiche == nil %}
+                            {% assign affiche_attendue = false %}
+                            {% unless animation.affiche or animation.sans_affiche %}
+                                {% assign affiche_attendue = true %}
+                            {% endunless %}
+                            {% if inscription_attendue or affiche_attendue %}
                                 <p class="animation-a-venir">
                                     <i class="fa-regular fa-clock"></i>
-                                    {% if inscription_attendue and animation.affiche == nil %}
+                                    {% if inscription_attendue and affiche_attendue %}
                                         Affiche et inscription bientôt disponibles.
                                     {% elsif inscription_attendue %}
                                         Inscription bientôt disponible.

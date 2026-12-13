@@ -18,6 +18,8 @@
 #   description : texte court (facultatif)
 #   affiche     : image de l'affiche, à déposer dans /assets/animations-hiver/
 #                 (facultatif, ex. /assets/animations-hiver/galette.webp)
+#   sans_affiche : true si l'animation n'aura pas d'affiche
+#                 (n'annonce pas « Affiche bientôt disponible »)
 #   inscription : lien d'inscription, HelloAsso ou autre (facultatif)
 #   sans_inscription : true si l'animation est ouverte sans inscription
 #                 (affiche « Sans inscription » au lieu d'attendre un lien)
@@ -103,6 +105,7 @@ animations:
     heure: "17h"
     lieu: La Petite Gare
     sans_inscription: true
+    sans_affiche: true
     description: >-
       Le rendez-vous incontournable de la vie du club ! Bilan de la saison,
       comptes rendus d'activité de chaque section et projets pour l'année à
