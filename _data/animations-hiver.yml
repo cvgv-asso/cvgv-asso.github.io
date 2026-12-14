@@ -35,6 +35,7 @@ animations:
     date: 2026-12-22
     heure: "18h30"
     lieu: Les Alizés
+    ouvert_a_tous: true
     inscription: https://forms.gle/txkZUknpTDid2xng8
     affiche: /assets/animations-hiver/coureurs-au-large.webp
     description: >-
