@@ -91,14 +91,14 @@ animations:
     nom: Atelier couture et matelotage
     date: 2027-02-20
     heure: "15h"
-    lieu: La Petite Gare
+    lieu: Salle du club (couture) et salle de l'école de voile, Boisvinet (matelotage)
+    affiche: /assets/animations-hiver/atelier-couture-matelotage.webp
     description: >-
       Un après-midi pour mettre la main à l'ouvrage ! Avec Valérie,
       initiez-vous à la fabrication de sacs. Avec notre équipe de passionnés,
       révisez vos nœuds et percez les secrets du matelotage. Que vous
       débutiez ou que vous maîtrisiez déjà le bout, repartez avec un
       savoir-faire de marin… et, qui sait, un sac fait maison !
-      Plus d'informations à venir.
 
   - id: assemblee-generale
     nom: Assemblée générale
