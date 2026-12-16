@@ -17,21 +17,26 @@ mandat: "2026-2027"
 
 # Le bureau, dans l'ordre d'affichage.
 bureau:
-    - nom: Prénom Nom
-      fonction: Président
-    - nom: Prénom Nom
+    - nom: Valérie Naulet
+      fonction: Présidente
+    - nom: Cécile Guérin
       fonction: Secrétaire
-    - nom: Prénom Nom
+    - nom: François Peignault
       fonction: Trésorier
 
 # Les autres membres du comité directeur.
 membres:
-    - nom: Prénom Nom
-    - nom: Prénom Nom
-    - nom: Prénom Nom
-    - nom: Prénom Nom
-    - nom: Prénom Nom
-    - nom: Prénom Nom
-    - nom: Prénom Nom
-    - nom: Prénom Nom
-    - nom: Prénom Nom
+    - nom: Éric Peythieu
+      mission: Section Croisières
+    - nom: Georges Baradat
+    - nom: Anne Portièlje
+    - nom: Isabelle Catteau
+      mission: Partenariats
+    - nom: Laurent Naulet
+    - nom: François Blanc
+      mission: Affiches et Communication
+    - nom: Thierry Bonnet
+    - nom: Marion Boutémy
+      mission: Section Jeunes
+    - nom: Gildas Quéméner
+      mission: Webmaster & Section Class 8
