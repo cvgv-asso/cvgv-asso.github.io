@@ -103,10 +103,10 @@ animations:
   - id: assemblee-generale
     nom: Assemblée générale
     date: 2027-03-06
-    heure: "17h"
+    heure: "18h"
     lieu: La Petite Gare
     sans_inscription: true
-    sans_affiche: true
+    affiche: /assets/animations-hiver/assemblee-generale.webp
     description: >-
       Le rendez-vous incontournable de la vie du club ! Bilan de la saison,
       comptes rendus d'activité de chaque section et projets pour l'année à
