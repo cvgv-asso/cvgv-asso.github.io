@@ -21,6 +21,7 @@ bureau:
       fonction: Présidente
     - nom: Cécile Guérin
       fonction: Secrétaire
+      photo: /assets/association/comite/cecile-guerin.webp
     - nom: François Peignault
       fonction: Trésorier
 
@@ -28,6 +29,7 @@ bureau:
 membres:
     - nom: Éric Peythieu
       mission: Section Croisières
+      photo: /assets/association/comite/eric-peythieu.webp
     - nom: Georges Baradat
     - nom: Anne Portièlje
     - nom: Isabelle Catteau
