@@ -2,6 +2,9 @@ toc:
     - title: Accueil
       url: /
 
+    - title: L'association
+      url: /association.html
+
     - title: Voile Légère
       url: /voile-legere
       children:

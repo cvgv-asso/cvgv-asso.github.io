@@ -1,0 +1,42 @@
+# Comité directeur du club, affiché sur /association.html.
+#
+# À mettre à jour après chaque assemblée générale.
+#
+# Pour chaque membre :
+#   nom      : prénom et nom
+#   fonction : rôle au bureau (Président, Présidente, Secrétaire, Trésorière…),
+#              uniquement pour les membres du bureau
+#   mission  : ce dont la personne s'occupe au club (facultatif,
+#              ex. « Section habitable », « Animations d'hiver »)
+#   photo    : portrait carré, à déposer dans /assets/association/comite/
+#              (facultatif, ex. /assets/association/comite/prenom-nom.webp ;
+#              sans photo, une silhouette est affichée)
+
+# Année du mandat affichée au-dessus du comité.
+mandat: "2026-2027"
+
+# Le bureau, dans l'ordre d'affichage.
+bureau:
+    - nom: Valérie Naulet
+      fonction: Présidente
+    - nom: Cécile Guérin
+      fonction: Secrétaire
+    - nom: François Peignault
+      fonction: Trésorier
+
+# Les autres membres du comité directeur.
+membres:
+    - nom: Éric Peythieu
+      mission: Section Croisières
+    - nom: Georges Baradat
+    - nom: Anne Portièlje
+    - nom: Isabelle Catteau
+      mission: Partenariats
+    - nom: Laurent Naulet
+    - nom: François Blanc
+      mission: Affiches et Communication
+    - nom: Thierry Bonnet
+    - nom: Marion Boutémy
+      mission: Section Jeunes
+    - nom: Gildas Quéméner
+      mission: Webmaster & Section Class 8

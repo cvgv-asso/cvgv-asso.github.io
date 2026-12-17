@@ -1,0 +1,191 @@
+---
+layout: default
+title: L'association
+description: "Le Club de Voile de Saint-Gilles-Croix-de-Vie : son histoire et son comité directeur."
+---
+
+{% comment %} Comité directeur lu depuis _data/comite.yml. {% endcomment %}
+{% assign comite = site.data.comite %}
+{% assign club = site.data.club %}
+
+<div class="container">
+    <section class="page-banner rounded-3 p-3 p-md-4 mb-4">
+        <p class="page-banner-kicker mb-1">
+            <i class="fa-solid fa-anchor"></i> Le club
+        </p>
+        <h1 class="h2 mb-2">L'association</h1>
+        <p class="voile-accroche mb-0">
+            Le {{ club.nom }} est une association de bénévoles qui fait naviguer
+            petits et grands, en voile légère comme en habitable, en loisir
+            comme en compétition.
+        </p>
+    </section>
+
+    <section class="mb-5" aria-labelledby="aujourdhui-titre">
+        <h2 class="accueil-section-titre" id="aujourdhui-titre">Le CVGV aujourd'hui</h2>
+        <ul class="list-unstyled row g-3">
+            <li class="col-md-6 col-lg-3">
+                <div class="carte-info h-100">
+                    <h3 class="carte-info-titre"><i class="fa-solid fa-wind"></i> Voile légère</h3>
+                    <p class="mb-0">
+                        Des <a href="/voile-legere/jeunes.html">enfants</a> aux
+                        <a href="/voile-legere/adultes.html">adultes</a>, en loisir ou en
+                        <a href="/voile-legere/competition.html">compétition</a>.
+                    </p>
+                </div>
+            </li>
+            <li class="col-md-6 col-lg-3">
+                <div class="carte-info h-100">
+                    <h3 class="carte-info-titre"><i class="fa-solid fa-compass"></i> Croisière</h3>
+                    <p class="mb-0">
+                        Une <a href="/habitable/croisieres.html">flottille</a> de
+                        propriétaires et d'équipiers qui naviguent ensemble.
+                    </p>
+                </div>
+            </li>
+            <li class="col-md-6 col-lg-3">
+                <div class="carte-info h-100">
+                    <h3 class="carte-info-titre"><i class="fa-solid fa-flag-checkered"></i> Régate</h3>
+                    <p class="mb-0">
+                        Un <a href="/habitable/regates.html">calendrier de régates</a>
+                        habitables et le <a href="/habitable/first-class-8.html">First Class 8</a>
+                        du club.
+                    </p>
+                </div>
+            </li>
+            <li class="col-md-6 col-lg-3">
+                <div class="carte-info h-100">
+                    <h3 class="carte-info-titre"><i class="fa-regular fa-snowflake"></i> Vie du club</h3>
+                    <p class="mb-0">
+                        Des <a href="/animations-hiver.html">animations d'hiver</a>
+                        pour garder le contact à terre jusqu'à la reprise.
+                    </p>
+                </div>
+            </li>
+        </ul>
+    </section>
+
+    <section class="mb-5" aria-labelledby="comite-titre">
+        <h2 class="accueil-section-titre" id="comite-titre">Le comité directeur</h2>
+        <p class="association-intro">
+            Le club est administré par un comité directeur de
+            {{ comite.bureau.size | plus: comite.membres.size }} membres bénévoles,
+            élus par l'assemblée générale{% if comite.mandat %} (mandat {{ comite.mandat }}){% endif %}.
+            Parmi eux, le bureau assure la gestion courante de l'association.
+        </p>
+
+        <h3 class="association-sous-titre">Le bureau</h3>
+        <ul class="list-unstyled row g-3 g-md-4 mb-4">
+            {% for membre in comite.bureau %}
+                <li class="col-4 col-lg-3">
+                    {% include carte-membre.html membre=membre %}
+                </li>
+            {% endfor %}
+        </ul>
+
+        <h3 class="association-sous-titre">Les membres du comité</h3>
+        <ul class="list-unstyled row g-3 g-md-4 mb-0">
+            {% for membre in comite.membres %}
+                <li class="col-4 col-lg-2">
+                    {% include carte-membre.html membre=membre %}
+                </li>
+            {% endfor %}
+        </ul>
+    </section>
+
+    <section class="mb-5" aria-labelledby="histoire-titre">
+        <h2 class="accueil-section-titre" id="histoire-titre">Notre histoire</h2>
+        {% comment %}
+            Synthèse de l'historique « Le Cercle Nautique du Havre de Vie »
+            (de 1958 à 2006, date à laquelle s'arrête le document).
+        {% endcomment %}
+        <div class="row g-4 g-lg-5">
+            <div class="col-lg-7 association-histoire">
+                <p>
+                    Tout commence le 22&nbsp;août 1958&nbsp;: sous l'impulsion de
+                    Maurice Lamour, pharmacien à Croix-de-Vie, un groupe de
+                    plaisanciers à voile et à moteur fonde le
+                    <strong>Cercle Nautique du Havre-de-Vie</strong> (CNHV).
+                    Dès la première assemblée générale, en 1959, on parle
+                    régates, rallyes vers l'île d'Yeu et mouillages à aménager.
+                    Sur la plage de Boisvinet, un vétérinaire saumurois,
+                    M.&nbsp;Chatel, emmène les enfants deux par deux à bord de son
+                    Vaurien&nbsp;: ils deviendront les premiers régatiers du club.
+                </p>
+                <p>
+                    Porté par sa section dériveurs et la formation des jeunes,
+                    le club grandit vite. Deux cabanes en bois servent d'abord de
+                    club-house, jusqu'à l'inauguration en 1966 du club-house de
+                    Boisvinet. De 225 membres en 1965, le CNHV passe à 760 en 1978
+                    et devient en 1972 le premier club de Vendée. Ses bénévoles
+                    s'engagent bien au-delà du club&nbsp;: création de la Ligue Loire
+                    Océan et du Comité départemental de voile de Vendée,
+                    aménagement du Petit Port puis gestion du port de plaisance.
+                </p>
+                <p>
+                    Ces années sont aussi marquées par le deuil. En 1964, le
+                    naufrage de la <em>Marie-Galante</em> au large de Cordouan
+                    coûte la vie à quatre membres du club, dont le docteur Jean
+                    Bouic, son premier président. En 1968, Gaby Couton disparaît
+                    en mer entre l'île d'Yeu et Saint-Gilles.
+                </p>
+                <p>
+                    En 1987, le club devient le
+                    <strong>Cercle Nautique de Saint-Gilles-Croix-de-Vie</strong>
+                    (CNGV)&nbsp;: il compte alors 850 licenciés, et son école de
+                    voile accueille 1&nbsp;100 stagiaires en un été. Installé à
+                    partir de 1993 au Forum de Port la Vie, il organise de grandes
+                    courses au large&nbsp;: la Course Croisière des Ports Vendéens,
+                    des épreuves de la classe Figaro et, en 1999, une première
+                    épreuve de la Solitaire du Figaro.
+                </p>
+                <p class="mb-0">
+                    Devenu depuis le {{ club.nom }}, le CVGV perpétue cet esprit
+                    bénévole&nbsp;: faire naviguer petits et grands, de la plage
+                    de Boisvinet jusqu'au large.
+                </p>
+            </div>
+
+            <div class="col-lg-5">
+                <h3 class="association-sous-titre">Quelques dates</h3>
+                <ol class="association-dates list-unstyled">
+                    <li><span class="association-annee">1958</span> Fondation du Cercle Nautique du Havre-de-Vie (CNHV)</li>
+                    <li><span class="association-annee">1961</span> Création des sections Voile et Plaisance-Moteur</li>
+                    <li><span class="association-annee">1966</span> Inauguration du club-house de Boisvinet</li>
+                    <li><span class="association-annee">1969</span> Un ponton de 25 places au Petit Port</li>
+                    <li><span class="association-annee">1972</span> Premier club de Vendée</li>
+                    <li><span class="association-annee">1978</span> 760 adhérents pour les 20 ans du club</li>
+                    <li><span class="association-annee">1987</span> Le club devient le Cercle Nautique de Saint-Gilles-Croix-de-Vie (CNGV)</li>
+                    <li><span class="association-annee">1993</span> Installation au Forum de Port la Vie</li>
+                    <li><span class="association-annee">1999</span> Première épreuve de la Solitaire du Figaro</li>
+                    <li><span class="association-annee">2006</span> Premier raid Saint-Gilles – Île d'Yeu en catamaran</li>
+                </ol>
+
+                <h3 class="association-sous-titre mt-4">Les présidents</h3>
+                <ul class="association-presidents list-unstyled mb-0">
+                    <li><span class="association-annee">1959</span> Jean Bouic</li>
+                    <li><span class="association-annee">1961</span> Marcel Ragon</li>
+                    <li><span class="association-annee">1965</span> Henry Rihouey</li>
+                    <li><span class="association-annee">1977</span> Louis Pigenet</li>
+                    <li><span class="association-annee">1985</span> Gabriel Bellego</li>
+                    <li><span class="association-annee">1988</span> Pierre Eymond</li>
+                    <li><span class="association-annee">1995</span> Henri Graveleau</li>
+                    <li><span class="association-annee">2000</span> Garzi Graziano</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="carte-info mb-4" aria-labelledby="association-contact-titre">
+        <h2 class="carte-info-titre" id="association-contact-titre">
+            <i class="fa-solid fa-circle-question"></i> Envie de vous investir&nbsp;?
+        </h2>
+        <p>
+            Le club vit grâce à ses bénévoles. Pour donner un coup de main ou
+            rejoindre le comité, écrivez-nous.
+        </p>
+        <a class="btn btn-doc" href="mailto:{{ club.email }}?subject={{ "S'investir au club" | uri_escape }}">
+            <i class="fa-regular fa-envelope"></i> Nous contacter
+        </a>
+    </section>
+</div>
