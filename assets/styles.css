@@ -231,6 +231,7 @@ main:focus {
 
     #menu .navbar-nav {
         align-items: center;
+        column-gap: 0.75rem;
     }
 
     #menu .nav-link {
@@ -252,6 +253,12 @@ main:focus {
 
     .annonce {
         flex: 0 1 auto;
+    }
+}
+
+@media (min-width: 1400px) {
+    #menu .navbar-nav {
+        column-gap: 1.5rem;
     }
 }
 
