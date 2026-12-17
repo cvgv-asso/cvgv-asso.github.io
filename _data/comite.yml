@@ -19,11 +19,13 @@ mandat: "2026-2027"
 bureau:
     - nom: Valérie Naulet
       fonction: Présidente
+      photo: /assets/association/comite/valerie-naulet.webp
     - nom: Cécile Guérin
       fonction: Secrétaire
       photo: /assets/association/comite/cecile-guerin.webp
     - nom: François Peignault
       fonction: Trésorier
+      photo: /assets/association/comite/francois-peignault.webp
 
 # Les autres membres du comité directeur.
 membres:
@@ -32,14 +34,18 @@ membres:
       photo: /assets/association/comite/eric-peythieu.webp
     - nom: Georges Baradat
     - nom: Anne Portièlje
+      photo: /assets/association/comite/anne-portielje.webp
     - nom: Isabelle Catteau
       mission: Partenariats
+      photo: /assets/association/comite/isabelle-catteau.webp
     - nom: Laurent Naulet
     - nom: François Blanc
       mission: Affiches et Communication
+      photo: /assets/association/comite/francois-blanc.webp
     - nom: Thierry Bonnet
       photo: /assets/association/comite/thierry-bonnet.webp
     - nom: Marion Boutémy
       mission: Section Jeunes
+      photo: /assets/association/comite/marion-boutemy.webp
     - nom: Gildas Quéméner
       mission: Webmaster & Section Class&nbsp;8
