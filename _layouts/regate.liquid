@@ -27,6 +27,17 @@ layout: default
     {% assign fin = debut %}
 {% endif %}
 
+{% comment %}
+    Inscriptions fermées hors campagne (inscriptions_ouvertes de _data/club.yml)
+    ou une fois la régate passée : boutons masqués, liens HelloAsso du tableau
+    officiel (paiement, licences temporaires) affichés comme indisponibles.
+{% endcomment %}
+{% assign aujourdhui = site.time | date: "%Y-%m-%d" %}
+{% assign inscriptions_closes = false %}
+{% if site.data.club.inscriptions_ouvertes != true or fin < aujourdhui %}
+    {% assign inscriptions_closes = true %}
+{% endif %}
+
 {% comment %} Date de mise à jour : le document publié le plus récemment. {% endcomment %}
 {% assign publications = "" | split: "" %}
 {% for document in page.communications %}
@@ -84,7 +95,7 @@ layout: default
             </div>
             <div class="regate-actions">
                 <div class="d-flex flex-wrap gap-2">
-                    {% unless annulee %}{% for inscription in page.inscriptions %}
+                    {% unless annulee or inscriptions_closes %}{% for inscription in page.inscriptions %}
                         {% capture url %}{% include lien.html lien=inscription.lien %}{% endcapture %}
                         <a class="btn btn-light" href="{{ url }}">
                             <i class="fa-solid fa-pen-to-square"></i> {{ inscription.titre | default: "S'inscrire" }}
@@ -196,7 +207,7 @@ layout: default
 
         {% for rubrique in page.tableau %}
             <h3 class="tableau-rubrique">{{ rubrique.rubrique }}</h3>
-            {% include tableau-documents.html documents=rubrique.documents %}
+            {% include tableau-documents.html documents=rubrique.documents inscriptions_closes=inscriptions_closes %}
         {% endfor %}
     </section>
 </div>

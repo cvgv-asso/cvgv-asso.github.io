@@ -45,4 +45,5 @@ activites:
     - titre: Femmes à la barre
       section: Régate
       icone: fa-venus
-      lien: /habitable/regates/femmes-a-la-barre.html
+      # Calendrier en attendant la page 2027 (habitable/regates/femmes-a-la-barre.html).
+      lien: /habitable/regates.html#femmes-a-la-barre

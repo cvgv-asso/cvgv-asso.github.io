@@ -13,6 +13,13 @@
 annee_scolaire: "2025-2026"
 annee_civile: 2026
 
+# Campagne d'inscription : false désactive tous les liens d'inscription HelloAsso
+# du site (adhésions de l'accueil, régates habitables, licences temporaires) et
+# annonce l'ouverture prochaine des inscriptions de l'année suivante.
+# Passer à true au lancement de la campagne, une fois les liens HelloAsso de la
+# nouvelle saison renseignés plus bas et annee_civile mise à jour.
+inscriptions_ouvertes: false
+
 # Calendrier des activités, lien « Calendrier » du menu.
 # Laisser vide pour masquer le lien (ex. : calendrier_pdf: /assets/calendrier-2027.pdf).
 calendrier_pdf:

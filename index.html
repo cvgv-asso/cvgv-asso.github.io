@@ -28,14 +28,26 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
             trouverez votre place au CVGV&nbsp;!
         </p>
         <div class="d-flex flex-wrap gap-2 mb-3">
-            <a class="btn btn-light btn-lg" href="{{ site.data.club.liens.adhesion_adulte }}">
-                <i class="fa-solid fa-sailboat"></i> Adhésion adulte
-            </a>
-            <a class="btn btn-outline-light btn-lg" href="{{ site.data.club.liens.adhesion_jeunes }}">
-                Adhésion moins de 19 ans
-            </a>
+            {% if site.data.club.inscriptions_ouvertes %}
+                <a class="btn btn-light btn-lg" href="{{ site.data.club.liens.adhesion_adulte }}">
+                    <i class="fa-solid fa-sailboat"></i> Adhésion adulte
+                </a>
+                <a class="btn btn-outline-light btn-lg" href="{{ site.data.club.liens.adhesion_jeunes }}">
+                    Adhésion moins de 19 ans
+                </a>
+            {% else %}
+                <span class="btn btn-light btn-lg disabled" aria-disabled="true">
+                    <i class="fa-solid fa-sailboat"></i> Adhésion adulte
+                </span>
+                <span class="btn btn-outline-light btn-lg disabled" aria-disabled="true">
+                    Adhésion moins de 19 ans
+                </span>
+            {% endif %}
         </div>
         <p class="small mb-0">
+            {% unless site.data.club.inscriptions_ouvertes %}
+                <strong>Les adhésions {{ site.data.club.annee_civile | plus: 1 }} seront bientôt disponibles.</strong>
+            {% endunless %}
             Pour les jeunes, la période d’inscription est l’année scolaire, et
             pour les adultes c’est l’année civile.
         </p>

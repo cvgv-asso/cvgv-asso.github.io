@@ -21,7 +21,7 @@ description: "Calendrier des régates habitables du CVGV et du championnat de Ve
         </p>
         <h1 class="h2 mb-3">Régates habitables</h1>
         <div class="d-flex flex-wrap gap-2">
-            {% if calendrier.inscriptions_ouvertes %}
+            {% if site.data.club.inscriptions_ouvertes %}
                 <a class="btn btn-light" href="{{ site.data.club.liens.regates_saison }}">
                     <i class="fa-solid fa-pen-to-square"></i> S'inscrire à la saison
                 </a>
@@ -38,7 +38,7 @@ description: "Calendrier des régates habitables du CVGV et du championnat de Ve
             {% endif %}
         </div>
         <p class="small mt-2 mb-0">
-            {% unless calendrier.inscriptions_ouvertes %}
+            {% unless site.data.club.inscriptions_ouvertes %}
                 <strong>Les inscriptions {{ saison }} seront bientôt disponibles.</strong>
             {% endunless %}
             L'inscription à la saison complète est réservée aux membres du CVGV.

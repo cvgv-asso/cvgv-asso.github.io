@@ -20,12 +20,8 @@
 #   motif     : raison de l'annulation, affichée avec le badge (facultatif)
 
 # Saison affichée : année de la première régate (debut).
-# Liens d'inscription : voir _data/club.yml.
-
-# Boutons d'inscription de la page : false les désactive et annonce que les
-# inscriptions de la saison seront bientôt disponibles. Passer à true une fois
-# les liens HelloAsso de la nouvelle saison renseignés dans _data/club.yml.
-inscriptions_ouvertes: false
+# Liens d'inscription et ouverture des inscriptions (inscriptions_ouvertes) :
+# voir _data/club.yml.
 
 # Note affichée au-dessus du calendrier (facultatif, laisser vide pour la masquer).
 note: Les autres manches du championnat habitable de Vendée seront ajoutées dès la publication de leur calendrier par le comité organisateur.

@@ -2,11 +2,16 @@
     Liste de documents du tableau officiel.
     Chaque document : titre, lien (facultatif), publie (facultatif), icone (facultatif).
     Le lien peut renvoyer à _data/club.yml avec « club:nom » (ex. club:licence_1_jour).
+    inscriptions_closes=true affiche les liens HelloAsso comme indisponibles.
 {% endcomment %}
 <ul class="tableau-documents list-unstyled">
     {% for document in include.documents %}
         {% capture url %}{% include lien.html lien=document.lien %}{% endcapture %}
         {% assign lien = url | downcase %}
+        {% assign ferme = false %}
+        {% if include.inscriptions_closes and lien contains "helloasso" %}
+            {% assign ferme = true %}
+        {% endif %}
         {% if document.icone %}
             {% assign icone = document.icone %}
         {% elsif lien contains ".pdf" %}
@@ -19,10 +24,10 @@
             {% assign icone = "fa-regular fa-file-lines" %}
         {% endif %}
         <li
-            class="tableau-document{% unless document.lien %} tableau-document-indisponible{% endunless %}"
+            class="tableau-document{% if document.lien == nil or ferme %} tableau-document-indisponible{% endif %}"
             {% if document.publie %}data-publie="{{ document.publie | date: '%Y-%m-%dT%H:%M' }}"{% endif %}
         >
-            {% if document.lien %}<a href="{{ url }}"{% if lien contains "://" %} rel="external"{% endif %}>{% else %}<span>{% endif %}
+            {% if document.lien and ferme == false %}<a href="{{ url }}"{% if lien contains "://" %} rel="external"{% endif %}>{% else %}<span>{% endif %}
                 <i class="tableau-icone {{ icone }}"></i>
                 <span class="tableau-titre">
                     {{ document.titre }}
@@ -33,7 +38,9 @@
                         </small>
                     {% endif %}
                 </span>
-                {% if document.lien %}
+                {% if ferme %}
+                    <span class="tableau-format">Inscriptions closes</span>
+                {% elsif document.lien %}
                     <span class="tableau-format">
                         {% if lien contains ".pdf" %}PDF{% elsif lien contains "://" %}<span class="visually-hidden">site externe</span>{% endif %}
                         <i class="fa-solid {% if lien contains '://' %}fa-arrow-up-right-from-square{% else %}fa-chevron-right{% endif %}"></i>
@@ -41,7 +48,7 @@
                 {% else %}
                     <span class="tableau-format">Bientôt disponible</span>
                 {% endif %}
-            {% if document.lien %}</a>{% else %}</span>{% endif %}
+            {% if document.lien and ferme == false %}</a>{% else %}</span>{% endif %}
         </li>
     {% endfor %}
 </ul>
