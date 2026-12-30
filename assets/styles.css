@@ -1209,8 +1209,13 @@ main:focus {
     overflow: hidden;
 }
 
-.first-class-8-banner > :not(.first-class-8-filigrane) {
+.first-class-8-banner > :not(picture) {
     position: relative;
+}
+
+/* Le <picture> du logo ne doit pas compter dans la mise en page. */
+.first-class-8-banner > picture {
+    display: contents;
 }
 
 /* Mobile : plus discret, car le logo passe derrière le texte */
@@ -1224,12 +1229,13 @@ main:focus {
     pointer-events: none;
 }
 
-/* À partir de cette largeur, le logo tient à droite du texte */
+/* À partir de cette largeur, le logo tient à droite du texte ; il est animé,
+   avec une marge transparente dans le SVG (d'où les valeurs décalées). */
 @media (min-width: 1200px) {
     .first-class-8-filigrane {
-        right: 1.5rem;
-        bottom: 1rem;
-        width: 19rem;
+        right: 1.1rem;
+        bottom: 0.6rem;
+        width: 21.3rem;
         opacity: 0.6;
     }
 }

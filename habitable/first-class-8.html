@@ -10,7 +10,11 @@ affiche: /assets/habitable/class8/partage.jpg
 
 <div class="container">
     <section class="page-banner first-class-8-banner rounded-3 p-3 p-md-4 mb-4">
-        <img src="/assets/habitable/class8/logo-blanc.svg" alt="" class="first-class-8-filigrane" width="1486" height="1030" />
+        {% comment %} Voiles animées à partir de 1200px ; logo fixe en dessous. {% endcomment %}
+        <picture>
+            <source media="(min-width: 1200px)" srcset="/assets/habitable/class8/logo-blanc-anime.svg" width="1666" height="1090" />
+            <img src="/assets/habitable/class8/logo-blanc.svg" alt="" class="first-class-8-filigrane" width="1486" height="1030" />
+        </picture>
         <p class="page-banner-kicker mb-1">
             <i class="fa-solid fa-sailboat"></i> Habitable · Bateau du club
         </p>
