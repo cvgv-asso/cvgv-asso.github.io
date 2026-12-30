@@ -78,6 +78,12 @@ description: "Les animations d'hiver du Club de Voile de Saint-Gilles-Croix-de-V
                             <p class="animation-description">{{ animation.description }}</p>
                         {% endif %}
                         {% unless animation.annulee %}
+                            {% if animation.inscription and animation.fin_inscription %}
+                                <p class="animation-fin-inscription">
+                                    <i class="fa-regular fa-hourglass-half"></i>
+                                    <span>Inscription jusqu'au {% include date-en-lettres.html date=animation.fin_inscription %} inclus.</span>
+                                </p>
+                            {% endif %}
                             {% comment %} Ce qui manque encore : l'affiche, et l'inscription si elle est nécessaire. {% endcomment %}
                             {% assign inscription_attendue = false %}
                             {% unless animation.inscription or animation.sans_inscription %}

@@ -21,6 +21,8 @@
 #   sans_affiche : true si l'animation n'aura pas d'affiche
 #                 (n'annonce pas « Affiche bientôt disponible »)
 #   inscription : lien d'inscription, HelloAsso ou autre (facultatif)
+#   fin_inscription : dernier jour pour s'inscrire (AAAA-MM-JJ, facultatif),
+#                 affiché avec le bouton « S'inscrire »
 #   sans_inscription : true si l'animation est ouverte sans inscription
 #                 (affiche « Sans inscription » au lieu d'attendre un lien)
 #   ouvert_a_tous : true si l'animation est ouverte aux non-membres
@@ -51,7 +53,8 @@ animations:
     heure: "17h"
     lieu: La Petite Gare
     ouvert_a_tous: true
-    sans_inscription: true
+    inscription: https://forms.gle/t7XPcN3XEqEU62mg9
+    fin_inscription: 2027-01-06
     affiche: /assets/animations-hiver/galette.webp
     description: >-
       Ouvrons l'année ensemble autour de la traditionnelle galette des rois !
@@ -66,6 +69,8 @@ animations:
     date: 2027-01-23
     heure: "15h"
     lieu: Salle du club
+    inscription: https://forms.gle/z7mNf7fKuWUZU3daA
+    fin_inscription: 2027-01-20
     affiche: /assets/animations-hiver/premiers-secours.webp
     description: >-
       Un après-midi pour apprendre les gestes qui sauvent et savoir réagir
@@ -78,6 +83,8 @@ animations:
     date: 2027-02-06
     heure: "15h"
     lieu: Salle du club
+    inscription: https://forms.gle/XYyJWtyHvot1PU8u9
+    fin_inscription: 2027-02-03
     affiche: /assets/animations-hiver/quizz.webp
     description: >-
       Bon départ ! Formez vos équipages et affrontez-vous sur les Règles de
@@ -92,6 +99,8 @@ animations:
     date: 2027-02-20
     heure: "15h"
     lieu: Salle du club (couture) et salle de l'école de voile, Boisvinet (matelotage)
+    inscription: https://forms.gle/SVo2zp5319y5ok3g6
+    fin_inscription: 2027-02-17
     affiche: /assets/animations-hiver/atelier-couture-matelotage.webp
     description: >-
       Un après-midi pour mettre la main à l'ouvrage ! Avec Valérie,

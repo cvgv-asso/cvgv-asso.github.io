@@ -2053,6 +2053,13 @@ main:focus {
     color: #5f6b76;
 }
 
+.animation-fin-inscription {
+    margin: 0.75rem 0 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--cvgv-blue);
+}
+
 .animation-actions {
     grid-area: actions;
     display: flex;
@@ -2150,7 +2157,8 @@ main:focus {
 
 /* Une fois passée, plus d'inscription ni d'ajout à l'agenda à proposer */
 .regate-passee .animation-inscription,
-.regate-passee .animation-a-venir {
+.regate-passee .animation-a-venir,
+.regate-passee .animation-fin-inscription {
     display: none;
 }
 

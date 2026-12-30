@@ -72,7 +72,12 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
                     <ul class="carte-une-infos list-unstyled">
                         <li class="prochaine-animation-date d-none"><i class="fa-regular fa-calendar"></i> <span></span></li>
                         <li class="prochaine-animation-lieu d-none"><i class="fa-solid fa-location-dot"></i> <span></span></li>
+                        <li class="prochaine-animation-fin-inscription d-none"><i class="fa-regular fa-hourglass-half"></i> <span></span></li>
                     </ul>
+                    {% comment %} Affiché par le navigateur si la prochaine animation a un lien d'inscription. {% endcomment %}
+                    <a class="btn btn-sm btn-boutique align-self-start mb-3 prochaine-animation-inscription d-none" href="/animations-hiver.html">
+                        <i class="fa-solid fa-pen-to-square"></i> S'inscrire<span class="visually-hidden"></span>
+                    </a>
                     <a class="carte-une-plus" href="/animations-hiver.html">
                         Tout le programme <i class="fa-solid fa-chevron-right"></i>
                     </a>
@@ -298,7 +303,7 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
 
 {% comment %} Animations d'hiver, pour la carte « Animations d'hiver ». {% endcomment %}
 <script type="application/json" id="animations-donnees">
-[{% for animation in animations_hiver %}{% unless forloop.first %},{% endunless %}{"nom": {{ animation.nom | jsonify }}, "date": "{{ animation.date | date: '%Y-%m-%d' }}", "quand": "{% include quand-animation.html animation=animation %}", "lieu": {{ animation.lieu | jsonify }}, "id": {{ animation.id | jsonify }}, "annulee": {% if animation.annulee %}true{% else %}false{% endif %}}{% endfor %}]
+[{% for animation in animations_hiver %}{% unless forloop.first %},{% endunless %}{"nom": {{ animation.nom | jsonify }}, "date": "{{ animation.date | date: '%Y-%m-%d' }}", "quand": "{% include quand-animation.html animation=animation %}", "lieu": {{ animation.lieu | jsonify }}, "id": {{ animation.id | jsonify }}, "inscription": {{ animation.inscription | jsonify }}, "fin_inscription": "{% if animation.fin_inscription %}{% include date-en-lettres.html date=animation.fin_inscription %}{% endif %}", "annulee": {% if animation.annulee %}true{% else %}false{% endif %}}{% endfor %}]
 </script>
 <script>
     (function () {
@@ -324,6 +329,17 @@ description: "Club de voile à Saint-Gilles-Croix-de-Vie (Vendée) : voile lég�
         carte.querySelector(".prochaine-animation-date").classList.remove("d-none");
         carte.querySelector(".prochaine-animation-lieu span").textContent = animation.lieu;
         carte.querySelector(".prochaine-animation-lieu").classList.remove("d-none");
+        if (animation.inscription) {
+            var inscription = carte.querySelector(".prochaine-animation-inscription");
+            inscription.href = animation.inscription;
+            inscription.querySelector(".visually-hidden").textContent = " : " + animation.nom;
+            inscription.classList.remove("d-none");
+            if (animation.fin_inscription) {
+                var fin = carte.querySelector(".prochaine-animation-fin-inscription");
+                fin.querySelector("span").textContent = "Inscription jusqu'au " + animation.fin_inscription + " inclus";
+                fin.classList.remove("d-none");
+            }
+        }
     })();
 </script>
 
