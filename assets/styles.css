@@ -1203,6 +1203,37 @@ main:focus {
 }
 
 /* Page First Class 8 */
+/* Logo de la classe en filigrane, en bas à droite du bandeau */
+.first-class-8-banner {
+    position: relative;
+    overflow: hidden;
+}
+
+.first-class-8-banner > :not(.first-class-8-filigrane) {
+    position: relative;
+}
+
+/* Mobile : plus discret, car le logo passe derrière le texte */
+.first-class-8-filigrane {
+    position: absolute;
+    right: -1rem;
+    bottom: -0.5rem;
+    width: 13rem;
+    height: auto;
+    opacity: 0.2;
+    pointer-events: none;
+}
+
+/* À partir de cette largeur, le logo tient à droite du texte */
+@media (min-width: 1200px) {
+    .first-class-8-filigrane {
+        right: 1.5rem;
+        bottom: 1rem;
+        width: 19rem;
+        opacity: 0.6;
+    }
+}
+
 .first-class-8-bandeau {
     width: 100%;
     height: auto;
